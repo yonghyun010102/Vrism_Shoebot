@@ -1,0 +1,19 @@
+{
+ "name": "exp_a_s2_struct_uniform",
+ "encoder": "Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 32.6s)",
+ "row": "s2_struct_uniform",
+ "alpha": 0.0,
+ "gamma": 1.0,
+ "lambda": 0.0,
+ "weights": {
+  "브랜드·가격": 1.0,
+  "핏·착용감": 1.0,
+  "기능·용도": 1.0,
+  "스타일·외형": 1.0
+ },
+ "N": 219,
+ "T2I_R@10": 0.9223744292237442,
+ "I2T_R@10": 0.8082191780821918,
+ "mean_R@10": 0.865296803652968,
+ "offline": true
+}

@@ -1,0 +1,24 @@
+start_time: 2026-11-22 21:24:00 KST
+code_hash: ce6c8eb09b6a6257
+host: ada01  gpu: NVIDIA RTX 6000 Ada Generation  slurm_job: 50279
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 32.7s) | M1=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+VAL e0_raw_unstruct: T2I=0.9552 I2T=0.9724 (N=268, pool=300)
+VAL alpha=0.0 gamma=0.0: T2I=0.9254 I2T=0.9669
+VAL alpha=0.0 gamma=0.5: T2I=0.9291 I2T=0.9392
+VAL alpha=0.0 gamma=1.0: T2I=0.9254 I2T=0.8453
+VAL alpha=0.5 gamma=0.0: T2I=0.9254 I2T=0.9669
+VAL alpha=0.5 gamma=0.5: T2I=0.9142 I2T=0.7901
+VAL alpha=0.5 gamma=1.0: T2I=0.8470 I2T=0.5028
+VAL alpha=1.0 gamma=0.0: T2I=0.9254 I2T=0.9669
+VAL alpha=1.0 gamma=0.5: T2I=0.7313 I2T=0.4420
+VAL alpha=1.0 gamma=1.0: T2I=0.6642 I2T=0.3204
+VAL selected alpha=0.0 gamma=0.5
+VAL hybrid lambda=0.25: T2I=0.9478 I2T=0.9724
+VAL hybrid lambda=0.5: T2I=0.9590 I2T=0.9779
+VAL hybrid lambda=0.75: T2I=0.9627 I2T=0.9724
+VAL selected lambda=0.75
+RESULT exp_b_e0_raw_unstruct: T2I=0.8938 I2T=0.8964 mean=0.8951 shoes=0.9393939393939394 time=0.049s online==batch False
+RESULT exp_b_e1_struct_uniform: T2I=0.8333 I2T=0.5871 mean=0.7102 shoes=0.8787878787878788 time=1.036s online==batch False
+RESULT exp_b_e2_struct_weighted: T2I=0.8413 I2T=0.7912 mean=0.8163 shoes=0.8787878787878788 time=1.036s online==batch False
+RESULT exp_b_e3_hybrid: T2I=0.9075 I2T=0.9089 mean=0.9082 shoes=0.9393939393939394 time=1.037s online==batch False
+end_time: 2026-11-22 21:31:04 KST

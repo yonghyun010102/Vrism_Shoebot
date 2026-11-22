@@ -1,0 +1,25 @@
+start_time: 2026-11-22 21:21:29 KST
+code_hash: ce6c8eb09b6a6257
+host: ada01  gpu: NVIDIA RTX 6000 Ada Generation  slurm_job: 50279
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 32.6s) | M1=anthropic/claude-haiku-5.5 | M2=anthropic/claude-sonnet-5.5 | fields=['브랜드·가격', '핏·착용감', '기능·용도', '스타일·외형'] | USD_KRW=1400
+field prior p_f = {'브랜드·가격': 0.5451, '핏·착용감': 0.2279, '기능·용도': 0.2093, '스타일·외형': 0.0177}
+VAL s1_raw_unstruct: T2I=0.9811 I2T=0.9874
+VAL alpha=0.0 gamma=0.0: T2I=0.9811 I2T=0.9243 mean=0.9527
+VAL alpha=0.0 gamma=0.5: T2I=0.9779 I2T=0.9369 mean=0.9574
+VAL alpha=0.0 gamma=1.0: T2I=0.9685 I2T=0.9022 mean=0.9353
+VAL alpha=0.5 gamma=0.0: T2I=0.9527 I2T=0.8233 mean=0.8880
+VAL alpha=0.5 gamma=0.5: T2I=0.9274 I2T=0.7855 mean=0.8565
+VAL alpha=0.5 gamma=1.0: T2I=0.8675 I2T=0.6562 mean=0.7618
+VAL alpha=1.0 gamma=0.0: T2I=0.9085 I2T=0.7571 mean=0.8328
+VAL alpha=1.0 gamma=0.5: T2I=0.7729 I2T=0.6120 mean=0.6924
+VAL alpha=1.0 gamma=1.0: T2I=0.7445 I2T=0.5552 mean=0.6498
+VAL selected alpha=0.0 gamma=0.5 → weights {'브랜드·가격': 0.3333, '핏·착용감': 0.1667, '기능·용도': 0.1667, '스타일·외형': 0.3333}
+VAL hybrid lambda=0.25: T2I=0.9811 I2T=0.9779 mean=0.9795
+VAL hybrid lambda=0.5: T2I=0.9874 I2T=0.9905 mean=0.9890
+VAL hybrid lambda=0.75: T2I=0.9842 I2T=0.9905 mean=0.9874
+VAL selected lambda=0.5
+RESULT exp_a_s1_raw_unstruct: T2I=0.9817 I2T=0.9863 mean=0.9840
+RESULT exp_a_s2_struct_uniform: T2I=0.9224 I2T=0.8082 mean=0.8653
+RESULT exp_a_s3_struct_weighted: T2I=0.9589 I2T=0.8402 mean=0.8995
+RESULT exp_a_s4_hybrid: T2I=0.9909 I2T=0.9817 mean=0.9863
+end_time: 2026-11-22 21:23:56 KST

@@ -1,0 +1,33 @@
+{
+ "name": "exp_b_e1_struct_uniform",
+ "encoder": "Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 32.7s)",
+ "row": "e1_struct_uniform",
+ "alpha": 0.0,
+ "gamma": 1.0,
+ "lambda": null,
+ "weights": {
+  "가격": 1.0,
+  "핏·착용감": 1.0,
+  "기능·용도": 1.0,
+  "스타일·외형": 1.0
+ },
+ "N_T2I": 876,
+ "N_I2T": 637,
+ "pool": 1000,
+ "T2I_R@10": 0.8333333333333334,
+ "T2I_R@10_batch": 0.8321917808219178,
+ "I2T_R@10": 0.5871271585557299,
+ "mean_R@10": 0.7102302459445317,
+ "shoes_N": 33,
+ "shoes_T2I_R@10": 0.8787878787878788,
+ "mean_retrieval_time_sec": 1.0361967682025128,
+ "max_retrieval_time_sec": 1.7393109218683094,
+ "mean_time_breakdown_sec": {
+  "encode": 0.04928794575692473,
+  "m1_api": 0.9826257697189095,
+  "search": 0.004283052726678516
+ },
+ "online_matches_batch": false,
+ "offline": true,
+ "api_time_note": "m1_api = 최초 호출 실측값(캐시 저장)"
+}

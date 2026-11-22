@@ -1,0 +1,84 @@
+{
+ "dataset": "Flickr30K Entities",
+ "split": "val",
+ "n_images": 300,
+ "n_db_items": 412,
+ "n_images_with_items": 205,
+ "n_queries": 268,
+ "n_images_with_query": 181,
+ "db_category_distribution": {
+  "top": 147,
+  "bottom": 53,
+  "hat": 32,
+  "outerwear": 47,
+  "bag": 16,
+  "shoes": 12,
+  "other": 43,
+  "accessory": 50,
+  "dress": 12
+ },
+ "query_category_distribution": {
+  "top": 110,
+  "bottom": 30,
+  "hat": 23,
+  "outerwear": 29,
+  "bag": 10,
+  "shoes": 12,
+  "other": 23,
+  "accessory": 22,
+  "dress": 9
+ },
+ "n_shoe_queries": 12,
+ "used_fields_distribution": {},
+ "counts": {
+  "db_items": 412,
+  "candidates_with_wearer": 401,
+  "targets": 321,
+  "profiles": 221,
+  "query_gen_failed": 0,
+  "price_range_rejected": 6,
+  "style_rejected(len>50 or outfit/photo mention)": 0,
+  "autocheck_added_attribute": 46,
+  "autocheck_rejected": 47,
+  "autocheck_contradiction": 18
+ },
+ "human_review": null,
+ "mean_copy_ratio_visual": 0.0394,
+ "mean_copy_ratio_nonvisual": 0.016,
+ "sampled_condition_distribution": {
+  "핏(몸에 맞는 정도)": 77,
+  "소재 기능(그립·미끄럼 방지 등)": 7,
+  "착용감(쿠션·소재감)": 53,
+  "사이즈": 25,
+  "활동·용도": 21,
+  "대상 사용자": 22,
+  "예산": 36,
+  "착용감": 27,
+  "소재 기능(무게)": 19,
+  "소재 기능(방수·보온·통기 등)": 13
+ },
+ "query_len_chars": {
+  "mean": 24.4,
+  "max": 44
+ },
+ "n_vis_distribution": {
+  "1": 101,
+  "3": 48,
+  "2": 119
+ },
+ "n_queries_with_budget": 36,
+ "models": {
+  "augment": "anthropic/claude-sonnet-5.5",
+  "query_and_check": "anthropic/claude-sonnet-5.5"
+ },
+ "cache_calls": {
+  "m2_struct4": [
+   633,
+   0
+  ],
+  "query": [
+   636,
+   0
+  ]
+ }
+}

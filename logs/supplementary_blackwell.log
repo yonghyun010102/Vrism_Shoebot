@@ -1,0 +1,61 @@
+# 보조 로그: NVIDIA RTX PRO 5000 Blackwell 에서 같은 평가를 실행한 결과 (임베딩 새로 계산).
+# 이 실행의 코드는 공개본과 캐시 사용 기록용 디버그 코드 3줄(llm_cache.py, 환경 변수로만 동작)만 달라 code_hash 가 다르다.
+# GPU 연산 차이로 실험 B val 에서 λ=0.5 가 선택되어 e3 결과가 RTX 6000 Ada 실행(logs/final_eval.log)과 다르다.
+=== Vrism Shoebot 2차년도 최종 재평가 (20261122_195807) ===
+host: p5k01  slurm_job: 50262
+NVIDIA RTX PRO 5000 Blackwell, 48935 MiB, 595.99.02
+--- 실험 A: FashionGen 운동화 219 (목표: T2I·I2T 평균 R@10 >= 0.8) ---
+start_time: 2026-11-22 19:58:14 KST
+code_hash: cec9cada299d1668
+host: p5k01  gpu: NVIDIA RTX PRO 5000 Blackwell  slurm_job: 50262
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 1029.1s) | M1=anthropic/claude-haiku-5.5 | M2=anthropic/claude-sonnet-5.5 | fields=['브랜드·가격', '핏·착용감', '기능·용도', '스타일·외형'] | USD_KRW=1400
+field prior p_f = {'브랜드·가격': 0.5451, '핏·착용감': 0.2279, '기능·용도': 0.2093, '스타일·외형': 0.0177}
+VAL s1_raw_unstruct: T2I=0.9811 I2T=0.9874
+VAL alpha=0.0 gamma=0.0: T2I=0.9811 I2T=0.9274 mean=0.9543
+VAL alpha=0.0 gamma=0.5: T2I=0.9779 I2T=0.9369 mean=0.9574
+VAL alpha=0.0 gamma=1.0: T2I=0.9685 I2T=0.8991 mean=0.9338
+VAL alpha=0.5 gamma=0.0: T2I=0.9527 I2T=0.8233 mean=0.8880
+VAL alpha=0.5 gamma=0.5: T2I=0.9085 I2T=0.7823 mean=0.8454
+VAL alpha=0.5 gamma=1.0: T2I=0.8675 I2T=0.6656 mean=0.7666
+VAL alpha=1.0 gamma=0.0: T2I=0.9054 I2T=0.7571 mean=0.8312
+VAL alpha=1.0 gamma=0.5: T2I=0.7729 I2T=0.6151 mean=0.6940
+VAL alpha=1.0 gamma=1.0: T2I=0.7445 I2T=0.5489 mean=0.6467
+VAL selected alpha=0.0 gamma=0.5 → weights {'브랜드·가격': 0.3333, '핏·착용감': 0.1667, '기능·용도': 0.1667, '스타일·외형': 0.3333}
+VAL hybrid lambda=0.25: T2I=0.9811 I2T=0.9779 mean=0.9795
+VAL hybrid lambda=0.5: T2I=0.9874 I2T=0.9905 mean=0.9890
+VAL hybrid lambda=0.75: T2I=0.9842 I2T=0.9905 mean=0.9874
+VAL selected lambda=0.5
+RESULT exp_a_s1_raw_unstruct: T2I=0.9817 I2T=0.9863 mean=0.9840
+RESULT exp_a_s2_struct_uniform: T2I=0.9178 I2T=0.8265 mean=0.8721
+RESULT exp_a_s3_struct_weighted: T2I=0.9635 I2T=0.8356 mean=0.8995
+RESULT exp_a_s4_hybrid: T2I=0.9909 I2T=0.9817 mean=0.9863
+end_time: 2026-11-22 20:16:53 KST
+--- 실험 B: Flickr30K Entities test 1,000장, 질의 876개 (목표: T2I R@10 >= 0.9, 평균 검색 시간 <= 30초) ---
+start_time: 2026-11-22 20:16:58 KST
+code_hash: 7caeb0ec564f9fdb
+host: p5k01  gpu: NVIDIA RTX PRO 5000 Blackwell  slurm_job: 50262
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 35.9s) | M1=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+VAL e0_raw_unstruct: T2I=0.9552 I2T=0.9724 (N=268, pool=300)
+VAL alpha=0.0 gamma=0.0: T2I=0.9254 I2T=0.9669
+VAL alpha=0.0 gamma=0.5: T2I=0.9291 I2T=0.9337
+VAL alpha=0.0 gamma=1.0: T2I=0.9216 I2T=0.8453
+VAL alpha=0.5 gamma=0.0: T2I=0.9254 I2T=0.9669
+VAL alpha=0.5 gamma=0.5: T2I=0.9142 I2T=0.7956
+VAL alpha=0.5 gamma=1.0: T2I=0.8433 I2T=0.4972
+VAL alpha=1.0 gamma=0.0: T2I=0.9254 I2T=0.9669
+VAL alpha=1.0 gamma=0.5: T2I=0.7276 I2T=0.4420
+VAL alpha=1.0 gamma=1.0: T2I=0.6604 I2T=0.3315
+VAL selected alpha=0.0 gamma=0.5
+VAL hybrid lambda=0.25: T2I=0.9478 I2T=0.9669
+VAL hybrid lambda=0.5: T2I=0.9627 I2T=0.9779
+VAL hybrid lambda=0.75: T2I=0.9590 I2T=0.9779
+VAL selected lambda=0.5
+RESULT exp_b_e0_raw_unstruct: T2I=0.8904 I2T=0.8980 mean=0.8942 shoes=0.9393939393939394 time=0.041s online==batch False
+RESULT exp_b_e1_struct_uniform: T2I=0.8333 I2T=0.5918 mean=0.7126 shoes=0.8787878787878788 time=1.029s online==batch False
+RESULT exp_b_e2_struct_weighted: T2I=0.8390 I2T=0.7865 mean=0.8128 shoes=0.9090909090909091 time=1.029s online==batch False
+RESULT exp_b_e3_hybrid: T2I=0.9087 I2T=0.8948 mean=0.9017 shoes=0.9393939393939394 time=1.030s online==batch False
+end_time: 2026-11-22 20:22:19 KST
+=== 최종 행 ===
+RESULT exp_a_s4_hybrid: T2I=0.9909 I2T=0.9817 mean=0.9863
+RESULT exp_b_e3_hybrid: T2I=0.9087 I2T=0.8948 mean=0.9017 shoes=0.9393939393939394 time=1.030s online==batch False
+=== 끝: Sun Nov 22 08:22:20 PM KST 2026 ===
