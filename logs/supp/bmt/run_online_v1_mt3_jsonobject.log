@@ -1,0 +1,256 @@
+start_time: 2026-11-23 21:30:37 KST
+code_hash: dcbaa4c04049043d
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+Loading weights:   0%|          | 0/749 [00:00<?, ?it/s]Loading weights: 100%|██████████| 749/749 [00:00<00:00, 9127.56it/s]
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 27.9s) | M1=anthropic/claude-haiku-5.5 | tracker: Haiku=anthropic/claude-haiku-5.5, Qwen=('Qwen/Qwen3-8B', 'b968826d9c46dd6066d109eabc6255188de91218') | offline=False
+VAL(B) alpha=0.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=0.0 gamma=0.5: T2I=0.9291 I2T=0.9392
+VAL(B) alpha=0.0 gamma=1.0: T2I=0.9254 I2T=0.8398
+VAL(B) alpha=0.5 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=0.5 gamma=0.5: T2I=0.9216 I2T=0.7901
+VAL(B) alpha=0.5 gamma=1.0: T2I=0.8433 I2T=0.4972
+VAL(B) alpha=1.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=1.0 gamma=0.5: T2I=0.7351 I2T=0.4365
+VAL(B) alpha=1.0 gamma=1.0: T2I=0.6642 I2T=0.3315
+VAL(B) hybrid lambda=0.25: T2I=0.9478 I2T=0.9724
+VAL(B) hybrid lambda=0.5: T2I=0.9627 I2T=0.9779
+VAL(B) hybrid lambda=0.75: T2I=0.9590 I2T=0.9724
+VAL(B) selected alpha=0.0 gamma=0.5 lambda=0.5  (exp_b 와 같은 선택 코드)
+dialogs: test=782 (of 876 B queries) val=240 (of 268)
+ref (B test 전체 876개, 일괄 경로) e3 T2I R@10=0.9075
+RESULT bmt_ref: final T2I R@10=0.9054 | per-turn R@10 t3=0.9054 | corr=0.9227272727272727 nocorr=0.8985765124555161
+  RANK bmt_ref T2I(final): R@1=0.5857 R@5=0.8402 R@10=0.9054 R@50=0.9783 MRR@1=0.5857 MRR@5=0.6818 MRR@10=0.6907
+M1 (bmt_m1) unique texts=5196 hits=112 misses=5084
+RESULT bmt_mt0: final T2I R@10=0.3427 | per-turn R@10 t1=0.4425 t2=0.3747 t3=0.3427 | corr=0.38181818181818183 nocorr=0.3274021352313167
+  RANK bmt_mt0 T2I(final): R@1=0.1240 R@5=0.2724 R@10=0.3427 R@50=0.5844 MRR@1=0.1240 MRR@5=0.1779 MRR@10=0.1874
+RESULT bmt_mt1: final T2I R@10=0.8977 | per-turn R@10 t1=0.4425 t2=0.7263 t3=0.8977 | corr=0.9090909090909091 nocorr=0.8932384341637011
+  RANK bmt_mt1 T2I(final): R@1=0.5601 R@5=0.8095 R@10=0.8977 R@50=0.9757 MRR@1=0.5601 MRR@5=0.6568 MRR@10=0.6690
+RESULT bmt_mt2: final T2I R@10=0.7391 | per-turn R@10 t1=0.4425 t2=0.5652 t3=0.7391 | corr=0.7681818181818182 nocorr=0.7277580071174378
+  RANK bmt_mt2 T2I(final): R@1=0.3517 R@5=0.6368 R@10=0.7391 R@50=0.9233 MRR@1=0.3517 MRR@5=0.4548 MRR@10=0.4679
+mt3 memory cache (bmt_memory): hits=217 misses=2129
+RESULT bmt_mt3: final T2I R@10=0.8350 | per-turn R@10 t1=0.4463 t2=0.7225 t3=0.8350 | corr=0.7636363636363637 nocorr=0.8629893238434164
+  RANK bmt_mt3 T2I(final): R@1=0.4693 R@5=0.7366 R@10=0.8350 R@50=0.9616 MRR@1=0.4693 MRR@5=0.5684 MRR@10=0.5816
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:55,  7.19it/s]Loading weights:   1%|          | 2/399 [00:00<01:00,  6.51it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 53.29it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 82.85it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:02, 140.83it/s]Loading weights:  21%|██        | 84/399 [00:00<00:01, 163.02it/s]Loading weights:  26%|██▌       | 102/399 [00:00<00:01, 166.51it/s]Loading weights:  30%|███       | 120/399 [00:00<00:01, 156.06it/s]Loading weights:  37%|███▋      | 148/399 [00:01<00:01, 183.91it/s]Loading weights:  42%|████▏     | 167/399 [00:01<00:01, 176.36it/s]Loading weights:  48%|████▊     | 193/399 [00:01<00:01, 196.02it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 168.18it/s]Loading weights:  62%|██████▏   | 248/399 [00:01<00:00, 211.92it/s]Loading weights:  68%|██████▊   | 271/399 [00:01<00:00, 209.67it/s]Loading weights:  73%|███████▎  | 293/399 [00:01<00:00, 203.90it/s]Loading weights:  79%|███████▉  | 315/399 [00:01<00:00, 191.50it/s]Loading weights:  84%|████████▍ | 335/399 [00:02<00:00, 174.52it/s]Loading weights:  91%|█████████ | 363/399 [00:02<00:00, 198.74it/s]Loading weights:  96%|█████████▌| 384/399 [00:02<00:00, 198.99it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 169.13it/s]
+tracker model: Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218 (HF transformers, bf16, attn=sdpa_grouped, load 4.1s)
+  qwen beta=None turn 1: 32/757 (6.1s / 32)
+  qwen beta=None turn 1: 64/757 (1.8s / 32)
+  qwen beta=None turn 1: 96/757 (1.9s / 32)
+  qwen beta=None turn 1: 128/757 (2.0s / 32)
+  qwen beta=None turn 1: 160/757 (1.6s / 32)
+  qwen beta=None turn 1: 192/757 (1.8s / 32)
+  qwen beta=None turn 1: 224/757 (3.7s / 32)
+  qwen beta=None turn 1: 256/757 (1.6s / 32)
+  qwen beta=None turn 1: 288/757 (1.9s / 32)
+  qwen beta=None turn 1: 320/757 (1.9s / 32)
+  qwen beta=None turn 1: 352/757 (1.9s / 32)
+  qwen beta=None turn 1: 384/757 (2.0s / 32)
+  qwen beta=None turn 1: 416/757 (1.9s / 32)
+  qwen beta=None turn 1: 448/757 (2.3s / 32)
+  qwen beta=None turn 1: 480/757 (1.7s / 32)
+  qwen beta=None turn 1: 512/757 (1.6s / 32)
+  qwen beta=None turn 1: 544/757 (1.7s / 32)
+  qwen beta=None turn 1: 576/757 (1.6s / 32)
+  qwen beta=None turn 1: 608/757 (1.7s / 32)
+  qwen beta=None turn 1: 640/757 (1.7s / 32)
+  qwen beta=None turn 1: 672/757 (1.6s / 32)
+  qwen beta=None turn 1: 704/757 (1.9s / 32)
+  qwen beta=None turn 1: 736/757 (2.0s / 32)
+  qwen beta=None turn 1: 757/757 (3.3s / 21)
+  qwen beta=None turn 2: 32/766 (4.1s / 32)
+  qwen beta=None turn 2: 64/766 (3.1s / 32)
+  qwen beta=None turn 2: 96/766 (2.6s / 32)
+  qwen beta=None turn 2: 128/766 (2.4s / 32)
+  qwen beta=None turn 2: 160/766 (2.2s / 32)
+  qwen beta=None turn 2: 192/766 (2.0s / 32)
+  qwen beta=None turn 2: 224/766 (3.8s / 32)
+  qwen beta=None turn 2: 256/766 (2.8s / 32)
+  qwen beta=None turn 2: 288/766 (2.5s / 32)
+  qwen beta=None turn 2: 320/766 (3.1s / 32)
+  qwen beta=None turn 2: 352/766 (2.3s / 32)
+  qwen beta=None turn 2: 384/766 (2.4s / 32)
+  qwen beta=None turn 2: 416/766 (2.6s / 32)
+  qwen beta=None turn 2: 448/766 (2.2s / 32)
+  qwen beta=None turn 2: 480/766 (2.7s / 32)
+  qwen beta=None turn 2: 512/766 (2.1s / 32)
+  qwen beta=None turn 2: 544/766 (2.2s / 32)
+  qwen beta=None turn 2: 576/766 (2.5s / 32)
+  qwen beta=None turn 2: 608/766 (2.5s / 32)
+  qwen beta=None turn 2: 640/766 (2.6s / 32)
+  qwen beta=None turn 2: 672/766 (2.9s / 32)
+  qwen beta=None turn 2: 704/766 (2.4s / 32)
+  qwen beta=None turn 2: 736/766 (2.2s / 32)
+  qwen beta=None turn 2: 766/766 (3.8s / 30)
+  qwen beta=None turn 3: 32/766 (5.4s / 32)
+  qwen beta=None turn 3: 64/766 (4.0s / 32)
+  qwen beta=None turn 3: 96/766 (3.2s / 32)
+  qwen beta=None turn 3: 128/766 (2.7s / 32)
+  qwen beta=None turn 3: 160/766 (3.6s / 32)
+  qwen beta=None turn 3: 192/766 (2.8s / 32)
+  qwen beta=None turn 3: 224/766 (3.6s / 32)
+  qwen beta=None turn 3: 256/766 (3.9s / 32)
+  qwen beta=None turn 3: 288/766 (3.1s / 32)
+  qwen beta=None turn 3: 320/766 (3.8s / 32)
+  qwen beta=None turn 3: 352/766 (2.9s / 32)
+  qwen beta=None turn 3: 384/766 (3.4s / 32)
+  qwen beta=None turn 3: 416/766 (4.7s / 32)
+  qwen beta=None turn 3: 448/766 (3.2s / 32)
+  qwen beta=None turn 3: 480/766 (2.9s / 32)
+  qwen beta=None turn 3: 512/766 (2.8s / 32)
+  qwen beta=None turn 3: 544/766 (3.0s / 32)
+  qwen beta=None turn 3: 576/766 (3.5s / 32)
+  qwen beta=None turn 3: 608/766 (3.0s / 32)
+  qwen beta=None turn 3: 640/766 (3.0s / 32)
+  qwen beta=None turn 3: 672/766 (3.4s / 32)
+  qwen beta=None turn 3: 704/766 (3.2s / 32)
+  qwen beta=None turn 3: 736/766 (3.2s / 32)
+  qwen beta=None turn 3: 766/766 (5.1s / 30)
+RESULT bmt_mt4: final T2I R@10=0.8517 | per-turn R@10 t1=0.4284 t2=0.6701 t3=0.8517 | corr=0.8636363636363636 nocorr=0.8469750889679716
+  RANK bmt_mt4 T2I(final): R@1=0.5064 R@5=0.7673 R@10=0.8517 R@50=0.9629 MRR@1=0.5064 MRR@5=0.6018 MRR@10=0.6133
+  qwen beta=300 turn 1: 32/219 (5.8s / 32)
+  qwen beta=300 turn 1: 64/219 (7.1s / 32)
+  qwen beta=300 turn 1: 96/219 (5.2s / 32)
+  qwen beta=300 turn 1: 128/219 (6.2s / 32)
+  qwen beta=300 turn 1: 160/219 (4.6s / 32)
+  qwen beta=300 turn 1: 192/219 (5.4s / 32)
+  qwen beta=300 turn 1: 219/219 (6.4s / 27)
+  qwen beta=300 turn 2: 32/224 (11.8s / 32)
+  qwen beta=300 turn 2: 64/224 (10.5s / 32)
+  qwen beta=300 turn 2: 96/224 (8.6s / 32)
+  qwen beta=300 turn 2: 128/224 (10.2s / 32)
+  qwen beta=300 turn 2: 160/224 (9.6s / 32)
+  qwen beta=300 turn 2: 192/224 (9.4s / 32)
+  qwen beta=300 turn 2: 224/224 (8.9s / 32)
+  qwen beta=300 turn 3: 32/224 (12.2s / 32)
+  qwen beta=300 turn 3: 64/224 (11.2s / 32)
+  qwen beta=300 turn 3: 96/224 (12.0s / 32)
+  qwen beta=300 turn 3: 128/224 (12.8s / 32)
+  qwen beta=300 turn 3: 160/224 (10.6s / 32)
+  qwen beta=300 turn 3: 192/224 (13.5s / 32)
+  qwen beta=300 turn 3: 224/224 (12.2s / 32)
+VAL(B-MT) mt5 beta=300: final T2I R@10=0.9208 per-turn 0.6792 0.8083 0.9208 activation=0.3514 (N=240)
+  qwen beta=800 turn 1: 32/217 (4.6s / 32)
+  qwen beta=800 turn 1: 64/217 (6.3s / 32)
+  qwen beta=800 turn 1: 96/217 (4.5s / 32)
+  qwen beta=800 turn 1: 128/217 (6.2s / 32)
+  qwen beta=800 turn 1: 160/217 (4.5s / 32)
+  qwen beta=800 turn 1: 192/217 (5.4s / 32)
+  qwen beta=800 turn 1: 217/217 (6.5s / 25)
+  qwen beta=800 turn 2: 32/224 (9.9s / 32)
+  qwen beta=800 turn 2: 64/224 (10.8s / 32)
+  qwen beta=800 turn 2: 96/224 (8.6s / 32)
+  qwen beta=800 turn 2: 128/224 (9.8s / 32)
+  qwen beta=800 turn 2: 160/224 (8.9s / 32)
+  qwen beta=800 turn 2: 192/224 (9.1s / 32)
+  qwen beta=800 turn 2: 224/224 (8.9s / 32)
+  qwen beta=800 turn 3: 32/224 (12.7s / 32)
+  qwen beta=800 turn 3: 64/224 (13.4s / 32)
+  qwen beta=800 turn 3: 96/224 (11.9s / 32)
+  qwen beta=800 turn 3: 128/224 (12.3s / 32)
+  qwen beta=800 turn 3: 160/224 (10.5s / 32)
+  qwen beta=800 turn 3: 192/224 (12.8s / 32)
+  qwen beta=800 turn 3: 224/224 (11.4s / 32)
+VAL(B-MT) mt5 beta=800: final T2I R@10=0.9250 per-turn 0.6833 0.8125 0.9250 activation=0.3477 (N=240)
+  qwen beta=1300 turn 1: 32/219 (4.5s / 32)
+  qwen beta=1300 turn 1: 64/219 (6.3s / 32)
+  qwen beta=1300 turn 1: 96/219 (5.2s / 32)
+  qwen beta=1300 turn 1: 128/219 (6.2s / 32)
+  qwen beta=1300 turn 1: 160/219 (4.5s / 32)
+  qwen beta=1300 turn 1: 192/219 (5.4s / 32)
+  qwen beta=1300 turn 1: 219/219 (5.7s / 27)
+  qwen beta=1300 turn 2: 32/224 (9.6s / 32)
+  qwen beta=1300 turn 2: 64/224 (11.0s / 32)
+  qwen beta=1300 turn 2: 96/224 (7.8s / 32)
+  qwen beta=1300 turn 2: 128/224 (10.0s / 32)
+  qwen beta=1300 turn 2: 160/224 (9.5s / 32)
+  qwen beta=1300 turn 2: 192/224 (9.3s / 32)
+  qwen beta=1300 turn 2: 224/224 (8.9s / 32)
+  qwen beta=1300 turn 3: 32/224 (14.5s / 32)
+  qwen beta=1300 turn 3: 64/224 (13.3s / 32)
+  qwen beta=1300 turn 3: 96/224 (12.7s / 32)
+  qwen beta=1300 turn 3: 128/224 (13.2s / 32)
+  qwen beta=1300 turn 3: 160/224 (11.6s / 32)
+  qwen beta=1300 turn 3: 192/224 (14.5s / 32)
+  qwen beta=1300 turn 3: 224/224 (13.2s / 32)
+VAL(B-MT) mt5 beta=1300: final T2I R@10=0.9208 per-turn 0.6625 0.8083 0.9208 activation=0.3512 (N=240)
+VAL(B-MT) selected beta=800 (최종 턴 T2I R@10 최대, 같으면 작은 β)
+  qwen beta=800 turn 1: 32/621 (5.5s / 32)
+  qwen beta=800 turn 1: 64/621 (5.5s / 32)
+  qwen beta=800 turn 1: 96/621 (4.9s / 32)
+  qwen beta=800 turn 1: 128/621 (6.2s / 32)
+  qwen beta=800 turn 1: 160/621 (5.6s / 32)
+  qwen beta=800 turn 1: 192/621 (7.8s / 32)
+  qwen beta=800 turn 1: 224/621 (4.7s / 32)
+  qwen beta=800 turn 1: 256/621 (5.7s / 32)
+  qwen beta=800 turn 1: 288/621 (5.2s / 32)
+  qwen beta=800 turn 1: 320/621 (5.3s / 32)
+  qwen beta=800 turn 1: 352/621 (5.0s / 32)
+  qwen beta=800 turn 1: 384/621 (4.5s / 32)
+  qwen beta=800 turn 1: 416/621 (5.8s / 32)
+  qwen beta=800 turn 1: 448/621 (4.7s / 32)
+  qwen beta=800 turn 1: 480/621 (4.5s / 32)
+  qwen beta=800 turn 1: 512/621 (5.5s / 32)
+  qwen beta=800 turn 1: 544/621 (5.0s / 32)
+  qwen beta=800 turn 1: 576/621 (5.1s / 32)
+  qwen beta=800 turn 1: 608/621 (5.6s / 32)
+  qwen beta=800 turn 1: 621/621 (7.6s / 13)
+  qwen beta=800 turn 2: 32/766 (9.5s / 32)
+  qwen beta=800 turn 2: 64/766 (9.2s / 32)
+  qwen beta=800 turn 2: 96/766 (11.8s / 32)
+  qwen beta=800 turn 2: 128/766 (10.4s / 32)
+  qwen beta=800 turn 2: 160/766 (9.2s / 32)
+  qwen beta=800 turn 2: 192/766 (8.3s / 32)
+  qwen beta=800 turn 2: 224/766 (13.3s / 32)
+  qwen beta=800 turn 2: 256/766 (10.3s / 32)
+  qwen beta=800 turn 2: 288/766 (11.4s / 32)
+  qwen beta=800 turn 2: 320/766 (11.2s / 32)
+  qwen beta=800 turn 2: 352/766 (9.9s / 32)
+  qwen beta=800 turn 2: 384/766 (9.7s / 32)
+  qwen beta=800 turn 2: 416/766 (9.8s / 32)
+  qwen beta=800 turn 2: 448/766 (10.6s / 32)
+  qwen beta=800 turn 2: 480/766 (10.2s / 32)
+  qwen beta=800 turn 2: 512/766 (10.5s / 32)
+  qwen beta=800 turn 2: 544/766 (9.9s / 32)
+  qwen beta=800 turn 2: 576/766 (10.1s / 32)
+  qwen beta=800 turn 2: 608/766 (10.6s / 32)
+  qwen beta=800 turn 2: 640/766 (10.3s / 32)
+  qwen beta=800 turn 2: 672/766 (10.9s / 32)
+  qwen beta=800 turn 2: 704/766 (8.9s / 32)
+  qwen beta=800 turn 2: 736/766 (10.4s / 32)
+  qwen beta=800 turn 2: 766/766 (13.2s / 30)
+  qwen beta=800 turn 3: 32/766 (13.5s / 32)
+  qwen beta=800 turn 3: 64/766 (15.6s / 32)
+  qwen beta=800 turn 3: 96/766 (12.5s / 32)
+  qwen beta=800 turn 3: 128/766 (13.5s / 32)
+  qwen beta=800 turn 3: 160/766 (12.5s / 32)
+  qwen beta=800 turn 3: 192/766 (13.1s / 32)
+  qwen beta=800 turn 3: 224/766 (13.1s / 32)
+  qwen beta=800 turn 3: 256/766 (12.9s / 32)
+  qwen beta=800 turn 3: 288/766 (13.7s / 32)
+  qwen beta=800 turn 3: 320/766 (14.7s / 32)
+  qwen beta=800 turn 3: 352/766 (12.5s / 32)
+  qwen beta=800 turn 3: 384/766 (13.7s / 32)
+  qwen beta=800 turn 3: 416/766 (16.8s / 32)
+  qwen beta=800 turn 3: 448/766 (14.0s / 32)
+  qwen beta=800 turn 3: 480/766 (12.4s / 32)
+  qwen beta=800 turn 3: 512/766 (12.0s / 32)
+  qwen beta=800 turn 3: 544/766 (12.8s / 32)
+  qwen beta=800 turn 3: 576/766 (13.1s / 32)
+  qwen beta=800 turn 3: 608/766 (11.0s / 32)
+  qwen beta=800 turn 3: 640/766 (12.1s / 32)
+  qwen beta=800 turn 3: 672/766 (12.4s / 32)
+  qwen beta=800 turn 3: 704/766 (11.9s / 32)
+  qwen beta=800 turn 3: 736/766 (12.5s / 32)
+  qwen beta=800 turn 3: 766/766 (17.1s / 30)
+RESULT bmt_mt5: final T2I R@10=0.8619 | per-turn R@10 t1=0.4271 t2=0.6816 t3=0.8619 | corr=0.8636363636363636 nocorr=0.8612099644128114 activation=0.3525 beta=800
+  RANK bmt_mt5 T2I(final): R@1=0.5179 R@5=0.7711 R@10=0.8619 R@50=0.9693 MRR@1=0.5179 MRR@5=0.6101 MRR@10=0.6223
+TABLE row | final R@1 R@5 R@10 R@50 MRR@10 | per-turn R@10 t1 t2 t3
+TABLE mt0 | 0.1240 0.2724 0.3427 0.5844 0.1874 | 0.4425 0.3747 0.3427
+TABLE mt1 | 0.5601 0.8095 0.8977 0.9757 0.6690 | 0.4425 0.7263 0.8977
+TABLE mt2 | 0.3517 0.6368 0.7391 0.9233 0.4679 | 0.4425 0.5652 0.7391
+TABLE mt3 | 0.4693 0.7366 0.8350 0.9616 0.5816 | 0.4463 0.7225 0.8350
+TABLE mt4 | 0.5064 0.7673 0.8517 0.9629 0.6133 | 0.4284 0.6701 0.8517
+TABLE mt5 | 0.5179 0.7711 0.8619 0.9693 0.6223 | 0.4271 0.6816 0.8619
+TABLE ref | 0.5857 0.8402 0.9054 0.9783 0.6907 | 0.9054
+CACHE bmt_m1 hits=112 misses=5084 | bmt_memory(Haiku) hits=217 misses=2129 | bmt_memory_qwen3_8b hits=711 misses=6141 | m1_struct4(원 질의) val hits=268 misses=0 test hits=876 misses=0
+HAIKU_CALLS_THIS_RUN 7213
+end_time: 2026-11-23 22:06:06 KST

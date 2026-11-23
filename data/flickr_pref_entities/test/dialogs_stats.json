@@ -1,0 +1,51 @@
+{
+ "split": "test",
+ "n_queries": 876,
+ "n_dialogs": 782,
+ "pass_rate": 0.8927,
+ "n_correction": 220,
+ "correction_share": 0.2813,
+ "correction_turn": {
+  "2": 114,
+  "1": 106
+ },
+ "counts": {
+  "queries": 876,
+  "correction_planned": 255,
+  "code_rejected": 7,
+  "code_rejected_correction_not_in_turns": 2,
+  "code_rejected_correction_value_before_u3": 5,
+  "generated_ok": 869,
+  "judge_rejected": 87,
+  "judge_fail_same_conditions": 82,
+  "judge_fail_u1_vague": 6,
+  "judge_fail_correction_ok": 7,
+  "judge_fail_forbidden": 1
+ },
+ "category_distribution": {
+  "top": 294,
+  "hat": 94,
+  "dress": 34,
+  "bottom": 82,
+  "outerwear": 100,
+  "accessory": 56,
+  "shoes": 28,
+  "other": 83,
+  "bag": 11
+ },
+ "turn_len_chars_mean": {
+  "U1": 14.3,
+  "U2": 14.7,
+  "U3": 17.5
+ },
+ "models": {
+  "dialog_and_judge": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "assistant_turns": "code (DB 같은 카테고리 다른 사진 상품 2개)"
+ },
+ "cache_calls": {
+  "bmt_dialog": [
+   1242,
+   503
+  ]
+ }
+}

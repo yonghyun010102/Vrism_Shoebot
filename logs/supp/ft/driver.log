@@ -1,0 +1,15 @@
+[2026-11-23 21:16:16] wait translations
+[2026-11-23 21:33:56] stop my vLLM on GPU6 (pids 3510591 3619274)
+6, 4 MiB
+[2026-11-23 21:34:06] filter (GPU6)
+[2026-11-23 21:37:08] FT-1 (GPU6)
+[2026-11-23 21:52:33] driver2: GPU5 now available (coordinator); waiting for FT-1 pid 1616538
+[2026-11-23 21:53:43] sanity ft1 (GPU6)
+[2026-11-23 21:54:56] bb ft1 (GPU5, background) + FT-2 (GPU6)
+bb ft1 exit 0
+[2026-11-23 22:17:12] sanity ft2 (GPU6)
+[2026-11-23 22:19:12] bb ft2 + hyb_ft2 A (GPU5) | hyb_ft2 B (GPU6)
+bb ft2 exit 0
+hyb_ft2 A exit 0
+hyb_ft2 B exit 0
+[2026-11-23 22:24:59] ALL DONE

@@ -1,0 +1,13 @@
+caption sample 30000, dialogs 20000
+  ft_translate_dialog: 2000/20000 (94s, hits 3, misses 2124)
+  ft_translate_dialog: 4000/20000 (186s, hits 8, misses 4119)
+  ft_translate_dialog: 6000/20000 (279s, hits 10, misses 6117)
+  ft_translate_dialog: 8000/20000 (370s, hits 21, misses 8106)
+  ft_translate_dialog: 10000/20000 (462s, hits 33, misses 10094)
+  ft_translate_dialog: 12000/20000 (561s, hits 33, misses 12094)
+  ft_translate_dialog: 14000/20000 (662s, hits 33, misses 14094)
+  ft_translate_dialog: 16000/20000 (761s, hits 33, misses 16094)
+  ft_translate_dialog: 18000/20000 (861s, hits 33, misses 18094)
+  ft_translate_dialog: 20000/20000 (999s, hits 33, misses 19967)
+dialogs: 19996/20000 valid, dropped {'call_failed': 0, 'json_invalid': 2, 'turn_count': 0, 'empty_or_not_korean': 2} (hits 33, misses 19967)
+stage dialogs done (1000s)

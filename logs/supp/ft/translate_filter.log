@@ -1,0 +1,96 @@
+caption sample 30000, dialogs 20000
+  ft_translate: 2000/30000 (0s, hits 2000, misses 0)
+  ft_translate: 4000/30000 (0s, hits 4000, misses 0)
+  ft_translate: 6000/30000 (0s, hits 6000, misses 0)
+  ft_translate: 8000/30000 (0s, hits 8000, misses 0)
+  ft_translate: 10000/30000 (1s, hits 10000, misses 0)
+  ft_translate: 12000/30000 (1s, hits 12001, misses 0)
+  ft_translate: 14000/30000 (1s, hits 14000, misses 0)
+  ft_translate: 18000/30000 (1s, hits 18000, misses 0)
+  ft_translate: 16000/30000 (1s, hits 16000, misses 0)
+  ft_translate: 22000/30000 (1s, hits 22000, misses 0)
+  ft_translate: 26000/30000 (1s, hits 26001, misses 0)
+  ft_translate: 20000/30000 (1s, hits 20000, misses 0)
+  ft_translate: 24000/30000 (1s, hits 24000, misses 0)
+  ft_translate: 30000/30000 (1s, hits 30000, misses 0)
+  ft_translate: 28000/30000 (1s, hits 28000, misses 0)
+EN→KO: 29999/30000 ok (hits 30000, misses 0, errors 0)
+  ft_backtranslate: 2000/29999 (0s, hits 2000, misses 0)
+  ft_backtranslate: 4000/29999 (0s, hits 4000, misses 0)
+  ft_backtranslate: 6000/29999 (0s, hits 6000, misses 0)
+  ft_backtranslate: 8000/29999 (0s, hits 8001, misses 0)
+  ft_backtranslate: 12000/29999 (1s, hits 12000, misses 0)
+  ft_backtranslate: 10000/29999 (0s, hits 10000, misses 0)
+  ft_backtranslate: 14000/29999 (1s, hits 14000, misses 0)
+  ft_backtranslate: 18000/29999 (1s, hits 18001, misses 0)
+  ft_backtranslate: 16000/29999 (1s, hits 16000, misses 0)
+  ft_backtranslate: 20000/29999 (1s, hits 20000, misses 0)
+  ft_backtranslate: 22000/29999 (1s, hits 22000, misses 0)
+  ft_backtranslate: 24000/29999 (1s, hits 24000, misses 0)
+  ft_backtranslate: 26000/29999 (1s, hits 26000, misses 0)
+  ft_backtranslate: 28000/29999 (1s, hits 28000, misses 0)
+KO→EN: 29999/29999 ok (hits 29999, misses 0, errors 0)
+Loading weights:   0%|          | 0/749 [00:00<?, ?it/s]Loading weights:  94%|█████████▎| 701/749 [00:00<00:00, 6991.75it/s]Loading weights: 100%|██████████| 749/749 [00:00<00:00, 7048.76it/s]
+round-trip encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=64, load 28.2s)
+round-trip: {
+ "sampled": 30000,
+ "with_image": 29999,
+ "ko_ok": 29999,
+ "back_ok": 29999,
+ "translated_and_with_image": 29998,
+ "dropped_bottom_frac": 0.1,
+ "n_dropped": 3000,
+ "kept": 26998,
+ "keep_threshold_cos": 0.8140885233879089,
+ "rt_cos_quantiles": {
+  "0": 0.46358364820480347,
+  "0.01": 0.716034471988678,
+  "0.05": 0.782711923122406,
+  "0.1": 0.8140793442726135,
+  "0.25": 0.8573670983314514,
+  "0.5": 0.8957450985908508,
+  "0.75": 0.92576003074646,
+  "0.9": 0.947453498840332,
+  "1.0": 0.999091386795044
+ },
+ "rt_cos_mean": 0.886357307434082,
+ "rt_cos_hist_0.05bins": {
+  "0.50": 5,
+  "0.55": 13,
+  "0.60": 37,
+  "0.65": 124,
+  "0.70": 500,
+  "0.75": 1503,
+  "0.80": 4292,
+  "0.85": 9568,
+  "0.90": 11404,
+  "0.95": 2551
+ },
+ "rt_cos_below_0.5": 1,
+ "embed": "Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=64, load 28.2s)"
+}
+  ft_translate_dialog: 2000/20000 (0s, hits 2000, misses 0)
+  ft_translate_dialog: 4000/20000 (0s, hits 4000, misses 0)
+  ft_translate_dialog: 6000/20000 (0s, hits 6000, misses 0)
+  ft_translate_dialog: 8000/20000 (1s, hits 8001, misses 0)
+  ft_translate_dialog: 10000/20000 (1s, hits 10000, misses 0)
+  ft_translate_dialog: 12000/20000 (1s, hits 12000, misses 0)
+  ft_translate_dialog: 14000/20000 (1s, hits 14000, misses 0)
+  ft_translate_dialog: 18000/20000 (1s, hits 18000, misses 0)
+  ft_translate_dialog: 16000/20000 (1s, hits 16000, misses 0)
+  ft_translate_dialog: 20000/20000 (1s, hits 20000, misses 0)
+dialogs: 19996/20000 valid, dropped {'call_failed': 0, 'json_invalid': 2, 'turn_count': 0, 'empty_or_not_korean': 2} (hits 20000, misses 0)
+{
+ "total": 20000,
+ "valid": 19996,
+ "dropped": {
+  "call_failed": 0,
+  "json_invalid": 2,
+  "turn_count": 0,
+  "empty_or_not_korean": 2
+ },
+ "valid_by_shard": {
+  "basic": 10000,
+  "personalized": 9996
+ }
+}

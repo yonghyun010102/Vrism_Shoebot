@@ -1,0 +1,22 @@
+{
+ "items_full_rows": 178430,
+ "nonempty_caption": 166091,
+ "caption_sample": 30000,
+ "dialogs": 20000,
+ "dialogs_by_shard": {
+  "basic": 10000,
+  "personalized": 10000
+ },
+ "dialog_partial_images": 20000,
+ "dialog_target_items": 22417,
+ "seed": 0,
+ "max_side": 384,
+ "meta_elapsed_sec": 5.8,
+ "caption_sample_with_image": 29999,
+ "dialog_target_items_with_image": 22417,
+ "images_needed": 48460,
+ "images_saved": 48459,
+ "images_failed": 0,
+ "tar_members": 166088,
+ "images_elapsed_sec": 967.2
+}

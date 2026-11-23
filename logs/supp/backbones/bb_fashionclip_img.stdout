@@ -1,0 +1,12 @@
+start_time: 2026-11-23 20:59:37 KST
+code_hash: 4f62e91a5878f5c7
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 23969.86it/s]
+encoder: patrickjohncyh/fashion-clip@7e3ba62ce16b379a1ab479346b66f192e76f51b7 (fp32, text max 77 tokens, batch=64, load 0.6s) | instruction="Represent the user's input." (Qwen3-VL) | mode=image raw retrieval
+RESULT exp_a_bb_fashionclip_img: T2I=0.1096 I2T=0.1279 mean=0.1187 (N_T2I=219, N_I2T=219, pool=219)
+  RANK exp_a_bb_fashionclip_img T2I: R@1=0.0046 R@5=0.0457 R@10=0.1096 R@50=0.3151 MRR@1=0.0046 MRR@5=0.0154 MRR@10=0.0239
+  RANK exp_a_bb_fashionclip_img I2T: R@1=0.0183 R@5=0.0502 R@10=0.1279 R@50=0.2785 MRR@1=0.0183 MRR@5=0.0275 MRR@10=0.0380
+RESULT exp_b_bb_fashionclip_img: T2I=0.0251 I2T=0.0204 mean=0.0228 (N_T2I=876, N_I2T=637, pool=1000)
+  RANK exp_b_bb_fashionclip_img T2I: R@1=0.0011 R@5=0.0137 R@10=0.0251 R@50=0.0719 MRR@1=0.0011 MRR@5=0.0052 MRR@10=0.0066
+  RANK exp_b_bb_fashionclip_img I2T: R@1=0.0047 R@5=0.0110 R@10=0.0204 R@50=0.1099 MRR@1=0.0047 MRR@5=0.0060 MRR@10=0.0071
+end_time: 2026-11-23 21:00:45 KST

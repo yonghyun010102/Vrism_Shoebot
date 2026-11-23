@@ -1,0 +1,2 @@
+split=val with_history=263 new_calls=263 model=anthropic/claude-haiku-5.5
+{"split": "val", "n": 263, "cache_hits": 0, "cache_misses": 263, "tokens_in": 261291, "tokens_out": 49342, "usage_cost_usd_sum": 0.0508001, "n_empty_pref": 0, "field_fill": {"가격": 0, "핏·착용감": 260, "기능·용도": 263, "스타일·외형": 263}}

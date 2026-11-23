@@ -3,8 +3,9 @@
 다음 Claude Code 세션과 연구자가 새 서버에서 이어서 작업하기 위한 문서입니다.
 이 저장소의 코드가 "최종 채택본"이고, 이전 서버에만 남은 자료와 지금까지의 결정 이력은 이 문서에 적었습니다.
 
-**지금 상태:** 최종 시스템이 두 목표를 모두 넘었습니다. 결과는 과제 쪽 컨펌을 받았지만, 연구자가 여러 군데를 고칠 예정입니다.
-고칠 목록은 아직 받지 않았습니다. 새 세션은 먼저 연구자에게 목록을 받고 시작하세요. 이미 알려진 후보는 9장에 있습니다.
+**지금 상태 (2026-11-24 갱신):** 최종 시스템이 두 목표를 모두 넘었습니다. 이어서 연구자 지시로, 사업계획서에 있지만 빠졌던 항목
+(Recall@K·MRR@K, 백본 비교, 한국어 캡션·대화 fine-tuning, 개인화 데이터 합성·Personalization score, 멀티턴 + IHDec, GuideCQR)을
+B300 서버에서 모두 구현해 같은 평가셋에서 비교했습니다. 내용과 결과는 **11장**과 `docs/plan_alignment.md`에 있습니다.
 
 ---
 
@@ -213,3 +214,58 @@ scp <이전서버>:~/vrizm_handoff_extras.tar.gz . && tar xzf vrizm_handoff_extr
 4. 위 설정 순서대로 환경을 만들고 `run_all_eval.sh`로 숫자를 재현합니다. GPU가 Ada가 아니면 1번 문제(λ 선택 변화)를 먼저 보고합니다.
 5. 옛 결과나 1차년도 자료가 필요하면 `vrizm_handoff_extras.tar.gz`를 받아 저장소 **밖**에 풉니다.
 6. 코드를 바꾸면 로그의 `code_hash`가 바뀝니다. 증빙 로그는 바꾼 코드로 다시 만듭니다.
+
+## 11. 계획서 항목 보강 (2026-11-23 ~ 11-24, B300 서버)
+
+연구자 지시: "사업계획서에 적힌 것은 다 반영하고, 현재 구현 버전이 제일 좋다는 것을 입증한다 (더 좋은 것이 나오면 실서비스에서는 변형해 쓴다고 정리)."
+노션 "1단계 개발 내용"의 "→ 시행 필요" 항목과 "1단계 실적"의 "방법 변경 / 2단계 이관" 항목이 대상입니다. 결과 정리는 `docs/plan_alignment.md`,
+숫자 표는 `docs/plan_alignment_results.md`(자동 생성)입니다.
+
+### 서버와 환경
+- GPU: NVIDIA B300 SXM6 275GB × 8 (연구자 배정 GPU 4·5·6만 사용). Slurm 없음. pip·venv·conda가 없어 연구자가 `~/miniforge3`을 설치했습니다.
+- 작업 환경: 저장소 안 conda prefix 두 개. `.venv`(학습·평가, torch 2.10.0+cu130, transformers 5.8.0), `.venv-vllm`(vLLM 0.34.0, 데이터 생성용 서버).
+- 모델: Qwen3-VL-Embedding-8B·2B, KaLM, FashionCLIP은 HF 캐시(리비전 고정, `shoebot/config.py`). Qwen3.8-27B·Qwen3-8B는 `~/hf_models/`에 리비전 고정 사본.
+- OpenRouter 키: tar의 1차년도 노트북에서 꺼내 저장소 밖 `~/.vrizm_secrets`(600)에 둡니다. 키 2개 중 1개는 한도 소진, 쓰는 키의 11-23 잔액은 약 $15.5였습니다.
+  이번 작업의 Haiku 5.5 사용량은 B-P 1,108회($0.21), B-MT 9,551회($1.86), GuideCQR 행 5,556회($0.61), 합계 약 $2.7입니다. Sonnet 신규 호출은 없습니다.
+
+### 바뀐 공통 코드
+- `shoebot/metrics.py`: `gold_ranks`, `rank_metrics` (R@1·5·10·50, MRR@1·5·10). 모든 행의 metrics.json에 `T2I`, `I2T` 사전이 추가됨. R@10 계산 순서는 기존과 같습니다.
+- `shoebot/encoder.py`: `make_encoder("8B"|"2B"|"kalm"|"fashionclip"|"8B+lora:<경로>")`, 이미지 모드 `encode_images`. 8B 기본 동작과 캐시 키는 그대로입니다.
+- `shoebot/llm_cache.py`: `backend="local"`(vLLM OpenAI 호환 서버 여러 개 라운드로빈), `cached()`(로컬 HF 생성·구조화 출력 호출도 같은 캐시 형식).
+  OpenRouter 호출의 캐시 키는 바뀌지 않았습니다 (기존 캐시가 그대로 재생됨).
+- `exp_a_fashiongen/run.py`, `exp_b_flickr_entities/run.py`: `--encoder` 인자, R@K·MRR 출력.
+- `exp_b_flickr_entities/extract_entities.py`: ROOT 경로 버그 수정 (예전 폴더 구조 기준으로 두 단계 위를 잡고 있었음).
+
+### 새 실험 폴더
+| 폴더 | 내용 | 실행 |
+| --- | --- | --- |
+| `exp_backbones/` | 이미지 모드 원문 검색 (FashionCLIP, 2B, 8B, 8B+FT-1, 8B+FT-2) | `run.py --encoder ...` |
+| `exp_finetune/` | FashionRec 준비·번역·역번역 필터·LoRA 학습 (FT-1, FT-2), 로컬 vLLM 서버 | `run_ft.sh data|translate|train` |
+| `exp_bp_personal/` | B-P: 개인화 이력 합성·판정, Haiku 선호 파싱, p0/p1 평가, Personalization score | `build_history.py`, `pref_parse.py`, `run.py` |
+| `exp_bmt_multiturn/` | B-MT: 3턴 대화 합성·판정, 필드 메모리 추적기, IHDec 포팅, GuideCQR, mt0~mt7 평가 | `run_bmt.sh build|validate|online|offline` |
+| `exp_summary/` | 요약 표 자동 생성, FashionRec↔FashionGen 사진 거의-중복 진단 | `make_summary.py`, `check_overlap.py` |
+| `run_supp_eval.sh` | 신규 행 전부 캐시 재생 (API·로컬 LLM 호출 없음, FT 행은 `checkpoints/` 필요) | `PY=.venv/bin/python bash run_supp_eval.sh` |
+
+### 데이터 (저장소)
+- `data/flickr_pref_entities/{test,val}/history.jsonl`: B-P 합성 이력 (test 845/876, val 263/268 통과)
+- `data/flickr_pref_entities/{test,val}/dialogs.jsonl`: B-MT 3턴 대화 (test 782/876, val 240/268 통과, 정정 대화 약 30%)
+- `data/cache/bp_*.jsonl`, `data/cache/bmt_*.jsonl`: 합성·판정(Qwen3.8-27B)과 평가용 출력(Haiku, Qwen3-8B·IHDec) 캐시
+- 저장소 밖(크기 때문에 git 제외): `data/fashionrec_ft/*.jsonl`(번역·학습 쌍), `data/cache/ft_*.jsonl`(번역 캐시, 약 120MB), `checkpoints/ft1·ft2`(LoRA), `data/raw/fashionrec/`
+
+### 결정 이력 (11-23 ~ 11-24)
+| 시점 | 내용 | 계기 |
+| --- | --- | --- |
+| 11-23 | 평가셋 C(FashionRec 개인화)를 만들려다 취소. FashionRec은 학습 데이터로만 쓰고, 개인화는 B 질의 + 합성 이력(B-P)으로 평가 | 연구자 결정 |
+| 11-23 | CLIP류 백본은 FashionCLIP 하나만. M2 신규 호출은 0회 (필요하면 gemini-3.8-flash) | 연구자 지시 |
+| 11-23 | 데이터 생성(번역·합성·판정)은 로컬 Qwen3.8-27B를 GPU 한 장에 여러 개 띄워 처리 | 연구자 지시 (API 잔액 부족) |
+| 11-23 | IHDec은 Qwen3-8B에 적용 | Qwen3.8-27B는 선형 어텐션 혼합 구조라 어텐션 열 차단 불가 |
+| 11-23 | B-MT 정정 대화 프롬프트를 한 번 수정 (val 정정 대화 17%만 남아서). 검색 결과는 보지 않음 | 생성 품질 |
+| 11-24 | B-MT mt3(Haiku 메모리) 재실행: 첫 실행 출력 27%가 JSON 아님 → 구조화 출력으로 수정. 첫 값 0.8350은 `logs/supp/bmt/run_online_v1_mt3_jsonobject.log` | test에서 발견한 형식 버그 |
+| 11-24 | FT-1이 A에서 현재 최종보다 높게 나와 누설 진단 (같은 사진 0개, 같은 모델 상품 일부 — 향상은 닮지 않은 상품에서 나옴) | 검증 |
+| 11-24 | GuideCQR(본 연구진 SCIE)을 B-MT 행(mt6, mt7)으로 추가, OCR Head 논문은 retrieval head 근거로 인용 | 연구자 지시 |
+
+### 알려진 문제 (추가)
+1. B300에서 B의 λ 선택이 0.5가 됩니다 (9장 1번과 같은 현상). B T2I는 0.9075 그대로, I2T 0.8917, 평균 0.8996. 노션 "1단계 실적"은 B를 평균 0.9082로 적고 있어, 평균으로 보고하면 B300에서는 0.04%p 미달입니다.
+2. B-P·B-MT 합성 데이터의 사람 검수(각 30개, `*_review_30.html`)를 아직 하지 않았습니다. 생성과 판정이 같은 모델입니다.
+3. IHDec은 bf16에서 배치 구성에 따라 충돌 판정이 조금 흔들립니다 (역할 영향력과 수치 잡음의 크기가 비슷). 숫자는 캐시로 고정됩니다.
+4. 증빙 로그의 code_hash는 실행 시점 코드 기준입니다. 코드를 바꾸면 `run_all_eval.sh`와 `run_supp_eval.sh`를 둘 다 다시 돌립니다.

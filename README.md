@@ -124,6 +124,23 @@ python exp_b_flickr_entities/build_queries.py --split val --n_images 300
 
 캐시에 같은 호출이 있으면 API를 부르지 않습니다. 저장소의 캐시로 위 세 명령을 돌리면 들어 있는 질의셋이 그대로 다시 만들어집니다.
 
+## 사업계획서 항목 보강 실험 (2026-11-24, B300)
+
+사업계획서에 있지만 최종 시스템에서 빠졌던 항목을 모두 구현해 같은 평가셋에서 비교했습니다.
+정리는 [`docs/plan_alignment.md`](docs/plan_alignment.md), 숫자 표(metrics.json에서 자동 생성)는 [`docs/plan_alignment_results.md`](docs/plan_alignment_results.md)에 있습니다.
+
+| 계획서 항목 | 폴더 |
+| --- | --- |
+| Recall@K(K=50까지)·MRR@K(1·5·10) | 모든 실행 스크립트 (`shoebot/metrics.py`) |
+| CLIP·ViT·다국어 백본 비교 (FashionCLIP, Qwen3-VL-Embedding 2B·8B, KaLM) | `exp_backbones/`, `exp_a_fashiongen/run.py --encoder`, `exp_b_flickr_entities/run.py --encoder` |
+| FashionRec 캡션 한국어 역번역 fine-tuning (FT-1), 멀티모달 대화 fine-tuning (FT-2) | `exp_finetune/` |
+| 개인화 데이터 합성·Text 파싱, Personalization score (B-P) | `exp_bp_personal/` |
+| 멀티턴 피드백(필드 메모리) + IHDec, GuideCQR 질의 재구성 (B-MT) | `exp_bmt_multiturn/` |
+
+```bash
+PY=.venv/bin/python bash run_supp_eval.sh   # 신규 행 전부, 캐시 재생 (API·로컬 LLM 호출 없음). FT 행은 checkpoints/ (exp_finetune/run_ft.sh) 필요
+```
+
 ## 재현성과 주의점
 
 - **GPU에 따른 차이:** 같은 코드라도 GPU 종류에 따라 임베딩 수치가 미세하게 달라집니다.

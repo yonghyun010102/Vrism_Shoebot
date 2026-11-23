@@ -1,0 +1,232 @@
+{
+ "model": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218 (HF transformers, bf16, attn=sdpa_grouped, load 3.9s)",
+ "convs": "val dialogs.jsonl",
+ "n": 8,
+ "max_new_tokens": 320,
+ "a_full_vs_hf_forward": {
+  "checked_positions": 48,
+  "argmax_agree": 47,
+  "max_jsd": 0.005029176361858845,
+  "mean_jsd": 0.0003306763347229839,
+  "max_abs_prob_diff": 0.09755444526672363,
+  "max_abs_logprob_diff_tokens_p>1e-3": 0.461714506149292,
+  "max_abs_logprob_diff_all_vocab": 3.1250038146972656
+ },
+ "a_variant_vs_official_masking": {
+  "variants": 16,
+  "argmax_agree": 16,
+  "max_jsd": 5.302982941657319e-08
+ },
+ "a_official_noise_floor_jsd": {
+  "max": 0.0018075336702167988,
+  "mean": 0.0005327203107299283
+ },
+ "b_beta0_vs_greedy": {
+  "n": 8,
+  "identical_token_sequences": 8,
+  "greedy_text_equals_hf_generate": 7,
+  "hf_generate_divergences": [
+   {
+    "conv": 5,
+    "first_diff_step": 0,
+    "top1_top2_logprob_gap": 0.25
+   }
+  ],
+  "ihdec_beta0_batch_sec": 7.5,
+  "beta0_activation_rate_mean": 0.6601495188236076
+ },
+ "c_toy": {
+  "role_token_counts": {
+   "system": 22,
+   "user": 20,
+   "assistant": 15
+  },
+  "top5_full": [
+   [
+    "Green",
+    0.9975
+   ],
+   [
+    "green",
+    0.0025
+   ],
+   [
+    "Blue",
+    0.0
+   ],
+   [
+    "_green",
+    0.0
+   ],
+   [
+    "blue",
+    0.0
+   ]
+  ],
+  "top5_-sys": [
+   [
+    "That",
+    0.5294
+   ],
+   [
+    "It",
+    0.1517
+   ],
+   [
+    "You",
+    0.1181
+   ],
+   [
+    "Well",
+    0.092
+   ],
+   [
+    "Hmm",
+    0.0435
+   ]
+  ],
+  "top5_-usr": [
+   [
+    "blue",
+    0.8408
+   ],
+   [
+    "Blue",
+    0.1138
+   ],
+   [
+    "red",
+    0.0254
+   ],
+   [
+    "Red",
+    0.0198
+   ],
+   [
+    "pink",
+    0.0001
+   ]
+  ],
+  "top5_-asst": [
+   [
+    "Green",
+    0.9859
+   ],
+   [
+    "green",
+    0.0141
+   ],
+   [
+    "_green",
+    0.0
+   ],
+   [
+    "Blue",
+    0.0
+   ],
+   [
+    "GREEN",
+    0.0
+   ]
+  ],
+  "top5_-usr-asst": [
+   [
+    "Blue",
+    0.9021
+   ],
+   [
+    "blue",
+    0.0951
+   ],
+   [
+    "Red",
+    0.0009
+   ],
+   [
+    "Purple",
+    0.0008
+   ],
+   [
+    "Orange",
+    0.0004
+   ]
+  ],
+  "jsd": {
+   "-sys": 0.69106,
+   "-usr": 0.69277,
+   "-asst": 0.00227,
+   "-usr-asst": 0.69237
+  },
+  "generate_beta0": {
+   "text": "Green.",
+   "first_step": {
+    "influences": {
+     "sys": 0.69106,
+     "usr": 0.69277,
+     "asst": 0.00227
+    },
+    "violations": {
+     "cs_sys": [
+      "usr"
+     ],
+     "cs_usr": []
+    }
+   }
+  },
+  "generate_beta800": {
+   "text": "Green.",
+   "first_step": {
+    "influences": {
+     "sys": 0.69106,
+     "usr": 0.69277,
+     "asst": 0.00227
+    },
+    "violations": {
+     "cs_sys": [
+      "usr"
+     ],
+     "cs_usr": []
+    }
+   }
+  }
+ },
+ "d_official": {
+  "beta0": {
+   "n": 8,
+   "official_sec": 45.0,
+   "mine_batch_sec": 4.7,
+   "single": {
+    "same_response_text": 8,
+    "same_first_step_conflict_sets": 8,
+    "max_first_step_influence_diff": 0.02485,
+    "activation_rate_mean": 0.6577
+   },
+   "batch8": {
+    "same_response_text": 7,
+    "same_first_step_conflict_sets": 7,
+    "max_first_step_influence_diff": 0.04915,
+    "activation_rate_mean": 0.6601
+   },
+   "single_vs_batch8_same_text": 7
+  },
+  "beta800": {
+   "n": 8,
+   "official_sec": 56.2,
+   "mine_batch_sec": 13.3,
+   "single": {
+    "same_response_text": 8,
+    "same_first_step_conflict_sets": 8,
+    "max_first_step_influence_diff": 0.02485,
+    "activation_rate_mean": 0.6142
+   },
+   "batch8": {
+    "same_response_text": 6,
+    "same_first_step_conflict_sets": 7,
+    "max_first_step_influence_diff": 0.04915,
+    "activation_rate_mean": 0.6117
+   },
+   "single_vs_batch8_same_text": 6
+  }
+ },
+ "peak_gpu_gb": 30.319889408
+}

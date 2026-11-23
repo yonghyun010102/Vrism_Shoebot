@@ -1,0 +1,12 @@
+start_time: 2026-11-23 21:54:57 KST
+code_hash: 2b149c41b75fcd96
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+Loading weights:   0%|          | 0/749 [00:00<?, ?it/s]Loading weights: 100%|██████████| 749/749 [00:00<00:00, 13881.67it/s]
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, lora=checkpoints/ft1, load 40.9s) | instruction="Represent the user's input." (Qwen3-VL) | mode=image raw retrieval
+RESULT exp_a_bb_8B_ft1_img: T2I=0.9954 I2T=0.9863 mean=0.9909 (N_T2I=219, N_I2T=219, pool=219)
+  RANK exp_a_bb_8B_ft1_img T2I: R@1=0.7626 R@5=0.9543 R@10=0.9954 R@50=1.0000 MRR@1=0.7626 MRR@5=0.8437 MRR@10=0.8491
+  RANK exp_a_bb_8B_ft1_img I2T: R@1=0.7763 R@5=0.9498 R@10=0.9863 R@50=1.0000 MRR@1=0.7763 MRR@5=0.8489 MRR@10=0.8538
+RESULT exp_b_bb_8B_ft1_img: T2I=0.5297 I2T=0.6515 mean=0.5906 (N_T2I=876, N_I2T=637, pool=1000)
+  RANK exp_b_bb_8B_ft1_img T2I: R@1=0.2317 R@5=0.4361 R@10=0.5297 R@50=0.7317 MRR@1=0.2317 MRR@5=0.3086 MRR@10=0.3210
+  RANK exp_b_bb_8B_ft1_img I2T: R@1=0.3626 R@5=0.5526 R@10=0.6515 R@50=0.8226 MRR@1=0.3626 MRR@5=0.4350 MRR@10=0.4478
+end_time: 2026-11-23 21:56:52 KST

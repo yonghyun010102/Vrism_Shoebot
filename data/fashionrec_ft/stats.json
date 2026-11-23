@@ -1,0 +1,57 @@
+{
+ "local_llm": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "temperature": 0.0,
+ "thinking": false,
+ "captions": {
+  "sampled": 30000,
+  "with_image": 29999,
+  "ko_ok": 29999,
+  "back_ok": 29999,
+  "translated_and_with_image": 29998,
+  "dropped_bottom_frac": 0.1,
+  "n_dropped": 3000,
+  "kept": 26998,
+  "keep_threshold_cos": 0.8140885233879089,
+  "rt_cos_quantiles": {
+   "0": 0.46358364820480347,
+   "0.01": 0.716034471988678,
+   "0.05": 0.782711923122406,
+   "0.1": 0.8140793442726135,
+   "0.25": 0.8573670983314514,
+   "0.5": 0.8957450985908508,
+   "0.75": 0.92576003074646,
+   "0.9": 0.947453498840332,
+   "1.0": 0.999091386795044
+  },
+  "rt_cos_mean": 0.886357307434082,
+  "rt_cos_hist_0.05bins": {
+   "0.50": 5,
+   "0.55": 13,
+   "0.60": 37,
+   "0.65": 124,
+   "0.70": 500,
+   "0.75": 1503,
+   "0.80": 4292,
+   "0.85": 9568,
+   "0.90": 11404,
+   "0.95": 2551
+  },
+  "rt_cos_below_0.5": 1,
+  "embed": "Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=64, load 28.2s)"
+ },
+ "dialogs": {
+  "total": 20000,
+  "valid": 19996,
+  "dropped": {
+   "call_failed": 0,
+   "json_invalid": 2,
+   "turn_count": 0,
+   "empty_or_not_korean": 2
+  },
+  "valid_by_shard": {
+   "basic": 10000,
+   "personalized": 9996
+  }
+ },
+ "elapsed_filter_sec": 179.0
+}

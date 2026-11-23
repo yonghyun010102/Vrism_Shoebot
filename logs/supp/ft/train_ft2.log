@@ -1,0 +1,55 @@
+start_time: 2026-11-23 21:54:57 KST
+code_hash: 2b149c41b75fcd96
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  CUDA_VISIBLE_DEVICES=6
+data: {"source": "dialogs_ko.jsonl", "pairs": 27536, "pairs_basic": 17540, "pairs_personalized": 9996, "pairs_with_query_image": 13768, "unique_target_items": 22385, "skipped": {"basic_turn_target_mismatch": 23, "target_without_image": 0}}
+base: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 instruction="Represent the user's input." (load 33.2s)
+LoRA: init_from=checkpoints/ft1 trainable 87,293,952 / 8,232,087,792 params, 504 tensors, example base_model.model.model.language_model.layers.0.self_attn.q_proj.lora_A.default.weight, dtype torch.float32
+hyperparameters (fixed): {"lora_r": 32, "lora_alpha": 64, "lora_dropout": 0.05, "lora_targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], "temperature": 0.05, "batch_size": 128, "lr": 0.0001, "weight_decay": 0.01, "warmup_frac": 0.05, "epochs": 1, "seed": 0, "dtype": "bf16", "grad_checkpointing": true, "query_image_frac_ft2": 0.5}
+steps 215 (pairs 27536, batch 128, dropped last 16), warmup 11
+step 1/215 loss 5.4937 acc 0.133 lr 9.09e-06 gnorm 13.131 dup 0 qlen 280 mem 40.9GB 11s
+step 5/215 loss 4.3028 acc 0.133 lr 4.55e-05 gnorm 6.772 dup 0 qlen 287 mem 42.2GB 35s
+step 10/215 loss 3.0003 acc 0.234 lr 9.09e-05 gnorm 3.024 dup 0 qlen 284 mem 42.2GB 64s
+step 15/215 loss 3.0761 acc 0.156 lr 9.99e-05 gnorm 2.836 dup 0 qlen 271 mem 42.2GB 93s
+step 20/215 loss 2.6027 acc 0.266 lr 9.95e-05 gnorm 1.420 dup 0 qlen 272 mem 42.2GB 121s
+step 25/215 loss 2.5767 acc 0.305 lr 9.88e-05 gnorm 1.370 dup 0 qlen 282 mem 42.8GB 149s
+step 30/215 loss 2.5640 acc 0.305 lr 9.79e-05 gnorm 1.363 dup 1 qlen 265 mem 42.8GB 178s
+step 35/215 loss 2.7877 acc 0.219 lr 9.66e-05 gnorm 1.367 dup 0 qlen 279 mem 45.5GB 209s
+step 40/215 loss 2.4133 acc 0.305 lr 9.51e-05 gnorm 1.180 dup 0 qlen 279 mem 45.5GB 238s
+step 45/215 loss 2.4337 acc 0.328 lr 9.33e-05 gnorm 1.430 dup 0 qlen 268 mem 45.5GB 267s
+step 50/215 loss 2.3797 acc 0.312 lr 9.12e-05 gnorm 1.315 dup 0 qlen 298 mem 45.5GB 298s
+step 55/215 loss 2.5160 acc 0.281 lr 8.90e-05 gnorm 1.245 dup 0 qlen 283 mem 45.5GB 328s
+step 60/215 loss 2.4224 acc 0.305 lr 8.64e-05 gnorm 1.550 dup 0 qlen 315 mem 45.5GB 358s
+step 65/215 loss 2.2757 acc 0.320 lr 8.37e-05 gnorm 1.275 dup 1 qlen 269 mem 45.5GB 387s
+step 70/215 loss 2.3527 acc 0.289 lr 8.07e-05 gnorm 1.323 dup 1 qlen 284 mem 45.5GB 417s
+step 75/215 loss 2.3385 acc 0.367 lr 7.76e-05 gnorm 1.505 dup 0 qlen 272 mem 45.5GB 448s
+step 80/215 loss 2.4509 acc 0.289 lr 7.43e-05 gnorm 1.756 dup 0 qlen 266 mem 45.5GB 478s
+step 85/215 loss 2.6261 acc 0.258 lr 7.09e-05 gnorm 1.710 dup 0 qlen 286 mem 45.5GB 508s
+step 90/215 loss 2.3590 acc 0.281 lr 6.73e-05 gnorm 1.404 dup 0 qlen 277 mem 45.5GB 538s
+step 95/215 loss 2.2130 acc 0.383 lr 6.37e-05 gnorm 1.596 dup 0 qlen 262 mem 45.5GB 567s
+step 100/215 loss 2.5614 acc 0.297 lr 5.99e-05 gnorm 1.544 dup 1 qlen 277 mem 45.5GB 597s
+step 105/215 loss 2.2488 acc 0.336 lr 5.61e-05 gnorm 1.468 dup 2 qlen 284 mem 45.5GB 627s
+step 110/215 loss 2.2981 acc 0.312 lr 5.23e-05 gnorm 4.229 dup 0 qlen 279 mem 45.5GB 657s
+step 115/215 loss 2.1153 acc 0.414 lr 4.85e-05 gnorm 1.633 dup 0 qlen 270 mem 45.5GB 687s
+step 120/215 loss 2.2358 acc 0.320 lr 4.46e-05 gnorm 1.732 dup 0 qlen 294 mem 45.5GB 717s
+step 125/215 loss 2.1834 acc 0.328 lr 4.08e-05 gnorm 1.890 dup 0 qlen 261 mem 45.5GB 746s
+step 130/215 loss 2.2302 acc 0.336 lr 3.71e-05 gnorm 1.698 dup 1 qlen 288 mem 45.5GB 776s
+step 135/215 loss 2.2346 acc 0.328 lr 3.34e-05 gnorm 1.726 dup 2 qlen 319 mem 45.5GB 807s
+step 140/215 loss 2.2041 acc 0.422 lr 2.98e-05 gnorm 1.657 dup 0 qlen 284 mem 45.5GB 836s
+step 145/215 loss 2.0536 acc 0.320 lr 2.63e-05 gnorm 1.680 dup 0 qlen 279 mem 45.5GB 865s
+step 150/215 loss 2.0306 acc 0.375 lr 2.30e-05 gnorm 1.470 dup 0 qlen 277 mem 45.5GB 895s
+step 155/215 loss 1.9692 acc 0.398 lr 1.99e-05 gnorm 1.704 dup 0 qlen 294 mem 45.5GB 926s
+step 160/215 loss 2.3923 acc 0.281 lr 1.69e-05 gnorm 1.900 dup 1 qlen 313 mem 45.5GB 957s
+step 165/215 loss 2.2725 acc 0.312 lr 1.41e-05 gnorm 1.821 dup 0 qlen 266 mem 45.5GB 986s
+step 170/215 loss 2.1512 acc 0.375 lr 1.15e-05 gnorm 1.738 dup 0 qlen 269 mem 45.5GB 1016s
+step 175/215 loss 2.2483 acc 0.320 lr 9.19e-06 gnorm 1.780 dup 0 qlen 269 mem 45.5GB 1045s
+step 180/215 loss 2.2322 acc 0.328 lr 7.09e-06 gnorm 1.742 dup 1 qlen 279 mem 45.5GB 1075s
+step 185/215 loss 2.2817 acc 0.320 lr 5.24e-06 gnorm 1.748 dup 0 qlen 274 mem 45.5GB 1105s
+step 190/215 loss 2.1891 acc 0.375 lr 3.66e-06 gnorm 1.735 dup 1 qlen 272 mem 45.5GB 1134s
+step 195/215 loss 2.0921 acc 0.367 lr 2.35e-06 gnorm 1.609 dup 0 qlen 262 mem 45.5GB 1165s
+step 200/215 loss 2.1755 acc 0.344 lr 1.33e-06 gnorm 1.862 dup 0 qlen 272 mem 45.5GB 1194s
+step 205/215 loss 2.3760 acc 0.383 lr 5.92e-07 gnorm 1.807 dup 0 qlen 273 mem 45.5GB 1224s
+step 210/215 loss 1.9280 acc 0.422 lr 1.48e-07 gnorm 1.633 dup 0 qlen 263 mem 45.5GB 1253s
+step 215/215 loss 2.1092 acc 0.320 lr 0.00e+00 gnorm 1.695 dup 0 qlen 285 mem 45.5GB 1283s
+done: 215 steps, wall 1283s (21.4 min), first loss 5.4937, final loss 2.1092, mean of last 10 2.1748, peak mem 45.5GB
+saved adapter → checkpoints/ft2
+end_time: 2026-11-23 22:17:10 KST

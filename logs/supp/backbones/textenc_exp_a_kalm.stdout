@@ -1,0 +1,34 @@
+start_time: 2026-11-23 21:01:36 KST
+code_hash: 4f62e91a5878f5c7
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 8175.32it/s]
+encoder: HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1@a47218f99a6a455ee1f935ee49f501368ab17c2a (no prompt = 1차년도, batch=64, load 0.9s) | M1=anthropic/claude-haiku-5.5 | M2=anthropic/claude-sonnet-5.5 | fields=['브랜드·가격', '핏·착용감', '기능·용도', '스타일·외형'] | USD_KRW=1400
+field prior p_f = {'브랜드·가격': 0.5451, '핏·착용감': 0.2279, '기능·용도': 0.2093, '스타일·외형': 0.0177}
+VAL s1_raw_unstruct: T2I=0.8549 I2T=0.5079
+VAL alpha=0.0 gamma=0.0: T2I=0.9243 I2T=0.6498 mean=0.7871
+VAL alpha=0.0 gamma=0.5: T2I=0.9085 I2T=0.5836 mean=0.7461
+VAL alpha=0.0 gamma=1.0: T2I=0.8328 I2T=0.4448 mean=0.6388
+VAL alpha=0.5 gamma=0.0: T2I=0.8265 I2T=0.3849 mean=0.6057
+VAL alpha=0.5 gamma=0.5: T2I=0.7256 I2T=0.2776 mean=0.5016
+VAL alpha=0.5 gamma=1.0: T2I=0.6593 I2T=0.2366 mean=0.4479
+VAL alpha=1.0 gamma=0.0: T2I=0.7571 I2T=0.3691 mean=0.5631
+VAL alpha=1.0 gamma=0.5: T2I=0.6372 I2T=0.1956 mean=0.4164
+VAL alpha=1.0 gamma=1.0: T2I=0.5931 I2T=0.1798 mean=0.3864
+VAL selected alpha=0.0 gamma=0.0 → weights {'브랜드·가격': 0.5, '핏·착용감': 0.0, '기능·용도': 0.0, '스타일·외형': 0.5}
+VAL hybrid lambda=0.25: T2I=0.9495 I2T=0.7539 mean=0.8517
+VAL hybrid lambda=0.5: T2I=0.9464 I2T=0.7445 mean=0.8454
+VAL hybrid lambda=0.75: T2I=0.9243 I2T=0.6215 mean=0.7729
+VAL selected lambda=0.25
+RESULT exp_a_kalm_s1_raw_unstruct: T2I=0.8219 I2T=0.7671 mean=0.7945
+  RANK exp_a_kalm_s1_raw_unstruct T2I: R@1=0.5114 R@5=0.7169 R@10=0.8219 R@50=0.9726 MRR@1=0.5114 MRR@5=0.5893 MRR@10=0.6028
+  RANK exp_a_kalm_s1_raw_unstruct I2T: R@1=0.3470 R@5=0.6712 R@10=0.7671 R@50=0.9498 MRR@1=0.3470 MRR@5=0.4644 MRR@10=0.4779
+RESULT exp_a_kalm_s2_struct_uniform: T2I=0.5525 I2T=0.5890 mean=0.5708
+  RANK exp_a_kalm_s2_struct_uniform T2I: R@1=0.2740 R@5=0.4795 R@10=0.5525 R@50=0.8493 MRR@1=0.2740 MRR@5=0.3490 MRR@10=0.3583
+  RANK exp_a_kalm_s2_struct_uniform I2T: R@1=0.2283 R@5=0.4658 R@10=0.5890 R@50=0.8311 MRR@1=0.2283 MRR@5=0.3158 MRR@10=0.3327
+RESULT exp_a_kalm_s3_struct_weighted: T2I=0.6849 I2T=0.6393 mean=0.6621
+  RANK exp_a_kalm_s3_struct_weighted T2I: R@1=0.4064 R@5=0.6027 R@10=0.6849 R@50=0.8721 MRR@1=0.4064 MRR@5=0.4785 MRR@10=0.4900
+  RANK exp_a_kalm_s3_struct_weighted I2T: R@1=0.3151 R@5=0.5616 R@10=0.6393 R@50=0.8676 MRR@1=0.3151 MRR@5=0.4070 MRR@10=0.4174
+RESULT exp_a_kalm_s4_hybrid: T2I=0.7854 I2T=0.7260 mean=0.7557
+  RANK exp_a_kalm_s4_hybrid T2I: R@1=0.4749 R@5=0.7123 R@10=0.7854 R@50=0.9452 MRR@1=0.4749 MRR@5=0.5637 MRR@10=0.5733
+  RANK exp_a_kalm_s4_hybrid I2T: R@1=0.3836 R@5=0.6256 R@10=0.7260 R@50=0.9498 MRR@1=0.3836 MRR@5=0.4715 MRR@10=0.4851
+end_time: 2026-11-23 21:01:49 KST

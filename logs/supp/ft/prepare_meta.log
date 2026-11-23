@@ -1,0 +1,18 @@
+items_full: 178430 rows, non-empty English caption 166091, sampled 30000
+dialogs: 20000 (10000 basic), unique target items 22417
+dialog partial-outfit images saved: 20000 / 20000 (6s)
+{
+ "items_full_rows": 178430,
+ "nonempty_caption": 166091,
+ "caption_sample": 30000,
+ "dialogs": 20000,
+ "dialogs_by_shard": {
+  "basic": 10000,
+  "personalized": 10000
+ },
+ "dialog_partial_images": 20000,
+ "dialog_target_items": 22417,
+ "seed": 0,
+ "max_side": 384,
+ "meta_elapsed_sec": 5.8
+}

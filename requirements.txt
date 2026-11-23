@@ -1,11 +1,20 @@
-# Python 3.12, CUDA 12.9 (실행 환경에서 쓴 버전)
+# Python 3.12, CUDA 12.9 (RTX 6000 Ada 실행 환경에서 쓴 버전)
+# B300(Blackwell Ultra, sm_103)에서는 torch·torchvision 을 CUDA 13.0 빌드로 설치했다:
+#   pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu130
 torch==2.10.0
 torchvision==0.25.0
 transformers==5.8.0
 accelerate==1.16.0
 huggingface_hub==1.5.0
+hf_xet==1.8.0
 qwen-vl-utils==0.0.14
 openai==3.5.0
 numpy==2.2.6
 pillow==12.3.0
 h5py==3.16.0
+# 계획서 항목 보강 실험 (2026-11-24): LoRA 학습, KaLM·FashionCLIP 백본, FashionRec parquet
+peft==0.22.0
+sentence-transformers==6.3.0
+pandas==3.1.1
+pyarrow==26.0.1
+# 데이터 생성용 로컬 LLM 서버(Qwen3.8-27B)는 별도 환경: pip install vllm==0.34.0 (exp_finetune/serve_local_llm.sh)

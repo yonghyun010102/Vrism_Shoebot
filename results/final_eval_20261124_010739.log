@@ -1,0 +1,81 @@
+=== Vrism Shoebot 2차년도 최종 재평가 (20261124_010739) ===
+host: cloud-hfRIOw  slurm_job: -
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+--- 실험 A: FashionGen 운동화 219 (목표: T2I·I2T 평균 R@10 >= 0.8) ---
+start_time: 2026-11-24 01:07:41 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 41.4s) | M1=anthropic/claude-haiku-5.5 | M2=anthropic/claude-sonnet-5.5 | fields=['브랜드·가격', '핏·착용감', '기능·용도', '스타일·외형'] | USD_KRW=1400
+field prior p_f = {'브랜드·가격': 0.5451, '핏·착용감': 0.2279, '기능·용도': 0.2093, '스타일·외형': 0.0177}
+VAL s1_raw_unstruct: T2I=0.9811 I2T=0.9874
+VAL alpha=0.0 gamma=0.0: T2I=0.9811 I2T=0.9274 mean=0.9543
+VAL alpha=0.0 gamma=0.5: T2I=0.9779 I2T=0.9369 mean=0.9574
+VAL alpha=0.0 gamma=1.0: T2I=0.9685 I2T=0.9022 mean=0.9353
+VAL alpha=0.5 gamma=0.0: T2I=0.9527 I2T=0.8202 mean=0.8864
+VAL alpha=0.5 gamma=0.5: T2I=0.9148 I2T=0.7823 mean=0.8486
+VAL alpha=0.5 gamma=1.0: T2I=0.8675 I2T=0.6625 mean=0.7650
+VAL alpha=1.0 gamma=0.0: T2I=0.8991 I2T=0.7571 mean=0.8281
+VAL alpha=1.0 gamma=0.5: T2I=0.7729 I2T=0.6215 mean=0.6972
+VAL alpha=1.0 gamma=1.0: T2I=0.7382 I2T=0.5615 mean=0.6498
+VAL selected alpha=0.0 gamma=0.5 → weights {'브랜드·가격': 0.3333, '핏·착용감': 0.1667, '기능·용도': 0.1667, '스타일·외형': 0.3333}
+VAL hybrid lambda=0.25: T2I=0.9811 I2T=0.9779 mean=0.9795
+VAL hybrid lambda=0.5: T2I=0.9874 I2T=0.9905 mean=0.9890
+VAL hybrid lambda=0.75: T2I=0.9842 I2T=0.9905 mean=0.9874
+VAL selected lambda=0.5
+RESULT exp_a_s1_raw_unstruct: T2I=0.9863 I2T=0.9863 mean=0.9863
+  RANK exp_a_s1_raw_unstruct T2I: R@1=0.8174 R@5=0.9452 R@10=0.9863 R@50=0.9954 MRR@1=0.8174 MRR@5=0.8746 MRR@10=0.8800
+  RANK exp_a_s1_raw_unstruct I2T: R@1=0.7534 R@5=0.9498 R@10=0.9863 R@50=1.0000 MRR@1=0.7534 MRR@5=0.8313 MRR@10=0.8363
+RESULT exp_a_s2_struct_uniform: T2I=0.9224 I2T=0.8219 mean=0.8721
+  RANK exp_a_s2_struct_uniform T2I: R@1=0.5936 R@5=0.8219 R@10=0.9224 R@50=0.9817 MRR@1=0.5936 MRR@5=0.6836 MRR@10=0.6976
+  RANK exp_a_s2_struct_uniform I2T: R@1=0.4795 R@5=0.6941 R@10=0.8219 R@50=0.9498 MRR@1=0.4795 MRR@5=0.5664 MRR@10=0.5841
+RESULT exp_a_s3_struct_weighted: T2I=0.9635 I2T=0.8356 mean=0.8995
+  RANK exp_a_s3_struct_weighted T2I: R@1=0.7123 R@5=0.8950 R@10=0.9635 R@50=0.9863 MRR@1=0.7123 MRR@5=0.7842 MRR@10=0.7930
+  RANK exp_a_s3_struct_weighted I2T: R@1=0.5662 R@5=0.7443 R@10=0.8356 R@50=0.9726 MRR@1=0.5662 MRR@5=0.6363 MRR@10=0.6490
+RESULT exp_a_s4_hybrid: T2I=0.9909 I2T=0.9817 mean=0.9863
+  RANK exp_a_s4_hybrid T2I: R@1=0.7991 R@5=0.9726 R@10=0.9909 R@50=0.9954 MRR@1=0.7991 MRR@5=0.8732 MRR@10=0.8758
+  RANK exp_a_s4_hybrid I2T: R@1=0.6986 R@5=0.9543 R@10=0.9817 R@50=0.9954 MRR@1=0.6986 MRR@5=0.8014 MRR@10=0.8051
+end_time: 2026-11-24 01:08:47 KST
+--- 실험 B: Flickr30K Entities test 1,000장, 질의 876개 (목표: T2I R@10 >= 0.9, 평균 검색 시간 <= 30초) ---
+start_time: 2026-11-24 01:08:51 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 40.2s) | M1=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+VAL e0_raw_unstruct: T2I=0.9552 I2T=0.9724 (N=268, pool=300)
+VAL alpha=0.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=0.0 gamma=0.5: T2I=0.9291 I2T=0.9392
+VAL alpha=0.0 gamma=1.0: T2I=0.9254 I2T=0.8398
+VAL alpha=0.5 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=0.5 gamma=0.5: T2I=0.9216 I2T=0.7901
+VAL alpha=0.5 gamma=1.0: T2I=0.8433 I2T=0.4972
+VAL alpha=1.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=1.0 gamma=0.5: T2I=0.7351 I2T=0.4365
+VAL alpha=1.0 gamma=1.0: T2I=0.6642 I2T=0.3315
+VAL selected alpha=0.0 gamma=0.5
+VAL hybrid lambda=0.25: T2I=0.9478 I2T=0.9724
+VAL hybrid lambda=0.5: T2I=0.9627 I2T=0.9779
+VAL hybrid lambda=0.75: T2I=0.9590 I2T=0.9724
+VAL selected lambda=0.5
+RESULT exp_b_e0_raw_unstruct: T2I=0.8893 I2T=0.8995 mean=0.8944 shoes=0.9393939393939394 time=0.024s online==batch False
+  RANK exp_b_e0_raw_unstruct T2I: R@1=0.5753 R@5=0.8333 R@10=0.8893 R@50=0.9772 MRR@1=0.5753 MRR@5=0.6760 MRR@10=0.6837
+  RANK exp_b_e0_raw_unstruct I2T: R@1=0.5212 R@5=0.8430 R@10=0.8995 R@50=0.9765 MRR@1=0.5212 MRR@5=0.6471 MRR@10=0.6547
+RESULT exp_b_e1_struct_uniform: T2I=0.8345 I2T=0.5824 mean=0.7084 shoes=0.8787878787878788 time=1.013s online==batch False
+  RANK exp_b_e1_struct_uniform T2I: R@1=0.4007 R@5=0.6963 R@10=0.8345 R@50=0.9783 MRR@1=0.4007 MRR@5=0.5116 MRR@10=0.5297
+  RANK exp_b_e1_struct_uniform I2T: R@1=0.2198 R@5=0.4694 R@10=0.5824 R@50=0.8948 MRR@1=0.2198 MRR@5=0.3122 MRR@10=0.3277
+RESULT exp_b_e2_struct_weighted: T2I=0.8390 I2T=0.7959 mean=0.8175 shoes=0.9090909090909091 time=1.014s online==batch False
+  RANK exp_b_e2_struct_weighted T2I: R@1=0.4212 R@5=0.6906 R@10=0.8390 R@50=0.9749 MRR@1=0.4212 MRR@5=0.5232 MRR@10=0.5429
+  RANK exp_b_e2_struct_weighted I2T: R@1=0.3768 R@5=0.6766 R@10=0.7959 R@50=0.9482 MRR@1=0.3768 MRR@5=0.4899 MRR@10=0.5056
+RESULT exp_b_e3_hybrid: T2I=0.9075 I2T=0.8917 mean=0.8996 shoes=0.9393939393939394 time=1.010s online==batch False
+  RANK exp_b_e3_hybrid T2I: R@1=0.5890 R@5=0.8425 R@10=0.9075 R@50=0.9806 MRR@1=0.5890 MRR@5=0.6848 MRR@10=0.6937
+  RANK exp_b_e3_hybrid I2T: R@1=0.5447 R@5=0.8132 R@10=0.8917 R@50=0.9765 MRR@1=0.5447 MRR@5=0.6516 MRR@10=0.6624
+end_time: 2026-11-24 01:11:52 KST
+=== 최종 행 ===
+RESULT exp_a_s4_hybrid: T2I=0.9909 I2T=0.9817 mean=0.9863
+RESULT exp_b_e3_hybrid: T2I=0.9075 I2T=0.8917 mean=0.8996 shoes=0.9393939393939394 time=1.010s online==batch False
+=== 끝: Tue Nov 24 01:11:54 KST 2026 ===

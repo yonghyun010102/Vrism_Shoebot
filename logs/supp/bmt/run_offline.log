@@ -1,0 +1,67 @@
+start_time: 2026-11-24 01:06:02 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+Loading weights:   0%|          | 0/749 [00:00<?, ?it/s]Loading weights: 100%|██████████| 749/749 [00:00<00:00, 9125.23it/s]
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 26.7s) | M1=anthropic/claude-haiku-5.5 | tracker: Haiku=anthropic/claude-haiku-5.5, Qwen=('Qwen/Qwen3-8B', 'b968826d9c46dd6066d109eabc6255188de91218') | offline=True
+VAL(B) alpha=0.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=0.0 gamma=0.5: T2I=0.9291 I2T=0.9392
+VAL(B) alpha=0.0 gamma=1.0: T2I=0.9254 I2T=0.8398
+VAL(B) alpha=0.5 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=0.5 gamma=0.5: T2I=0.9216 I2T=0.7901
+VAL(B) alpha=0.5 gamma=1.0: T2I=0.8433 I2T=0.4972
+VAL(B) alpha=1.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=1.0 gamma=0.5: T2I=0.7351 I2T=0.4365
+VAL(B) alpha=1.0 gamma=1.0: T2I=0.6642 I2T=0.3315
+VAL(B) hybrid lambda=0.25: T2I=0.9478 I2T=0.9724
+VAL(B) hybrid lambda=0.5: T2I=0.9627 I2T=0.9779
+VAL(B) hybrid lambda=0.75: T2I=0.9590 I2T=0.9724
+VAL(B) selected alpha=0.0 gamma=0.5 lambda=0.5  (exp_b 와 같은 선택 코드)
+dialogs: test=782 (of 876 B queries) val=240 (of 268)
+ref (B test 전체 876개, 일괄 경로) e3 T2I R@10=0.9075
+RESULT bmt_ref: final T2I R@10=0.9054 | per-turn R@10 t3=0.9054 | corr=0.9227272727272727 nocorr=0.8985765124555161
+  RANK bmt_ref T2I(final): R@1=0.5857 R@5=0.8402 R@10=0.9054 R@50=0.9783 MRR@1=0.5857 MRR@5=0.6818 MRR@10=0.6907
+M1 (bmt_m1) unique texts=5196 hits=5196 misses=0
+RESULT bmt_mt0: final T2I R@10=0.3427 | per-turn R@10 t1=0.4425 t2=0.3747 t3=0.3427 | corr=0.38181818181818183 nocorr=0.3274021352313167
+  RANK bmt_mt0 T2I(final): R@1=0.1240 R@5=0.2724 R@10=0.3427 R@50=0.5844 MRR@1=0.1240 MRR@5=0.1779 MRR@10=0.1874
+RESULT bmt_mt1: final T2I R@10=0.8977 | per-turn R@10 t1=0.4425 t2=0.7263 t3=0.8977 | corr=0.9090909090909091 nocorr=0.8932384341637011
+  RANK bmt_mt1 T2I(final): R@1=0.5601 R@5=0.8095 R@10=0.8977 R@50=0.9757 MRR@1=0.5601 MRR@5=0.6568 MRR@10=0.6690
+RESULT bmt_mt2: final T2I R@10=0.7391 | per-turn R@10 t1=0.4425 t2=0.5652 t3=0.7391 | corr=0.7681818181818182 nocorr=0.7277580071174378
+  RANK bmt_mt2 T2I(final): R@1=0.3517 R@5=0.6368 R@10=0.7391 R@50=0.9233 MRR@1=0.3517 MRR@5=0.4548 MRR@10=0.4679
+mt3 memory cache (bmt_memory_haiku): hits=2173 misses=0
+RESULT bmt_mt3: final T2I R@10=0.8964 | per-turn R@10 t1=0.4488 t2=0.7263 t3=0.8964 | corr=0.9045454545454545 nocorr=0.8932384341637011
+  RANK bmt_mt3 T2I(final): R@1=0.5652 R@5=0.8146 R@10=0.8964 R@50=0.9783 MRR@1=0.5652 MRR@5=0.6598 MRR@10=0.6712
+RESULT bmt_mt4: final T2I R@10=0.8517 | per-turn R@10 t1=0.4284 t2=0.6701 t3=0.8517 | corr=0.8636363636363636 nocorr=0.8469750889679716
+  RANK bmt_mt4 T2I(final): R@1=0.5064 R@5=0.7673 R@10=0.8517 R@50=0.9629 MRR@1=0.5064 MRR@5=0.6018 MRR@10=0.6133
+VAL(B-MT) mt5 beta=300: final T2I R@10=0.9208 per-turn 0.6792 0.8083 0.9208 activation=0.3514 (N=240)
+VAL(B-MT) mt5 beta=800: final T2I R@10=0.9250 per-turn 0.6833 0.8125 0.9250 activation=0.3477 (N=240)
+VAL(B-MT) mt5 beta=1300: final T2I R@10=0.9208 per-turn 0.6625 0.8083 0.9208 activation=0.3512 (N=240)
+VAL(B-MT) selected beta=800 (최종 턴 T2I R@10 최대, 같으면 작은 β)
+RESULT bmt_mt5: final T2I R@10=0.8619 | per-turn R@10 t1=0.4271 t2=0.6816 t3=0.8619 | corr=0.8636363636363636 nocorr=0.8612099644128114 activation=0.3525 beta=800
+  RANK bmt_mt5 T2I(final): R@1=0.5179 R@5=0.7711 R@10=0.8619 R@50=0.9693 MRR@1=0.5179 MRR@5=0.6101 MRR@10=0.6223
+GuideCQR Q_baseline cache (bmt_cqr): unique=692 hits=692 misses=0
+GuideCQR Q_baseline cache (bmt_cqr): unique=2173 hits=2173 misses=0
+M1 (bmt_m1) on Q_baseline: unique=2736 | bmt_m1 total hits=7932 misses=0
+VAL(B-MT) mt6 (참고, 선택 없음): final T2I R@10=0.9417 per-turn 0.6833 0.8167 0.9417 (N=240)
+VAL(B-MT) mt7 FilterScore 분포 (후보 17274개): mean=5.04 p10=4.06 p50=4.93 p90=6.18
+VAL(B-MT) mt7 tau=4: final T2I R@10=0.9208 per-turn 0.6875 0.8083 0.9208 kept/turn=18.23 18.90 20.23 (N=240)
+VAL(B-MT) mt7 tau=5: final T2I R@10=0.9250 per-turn 0.6917 0.8083 0.9250 kept/turn=10.52 7.81 10.61 (N=240)
+VAL(B-MT) mt7 tau=6: final T2I R@10=0.9375 per-turn 0.6875 0.8125 0.9375 kept/turn=4.62 1.15 1.73 (N=240)
+VAL(B-MT) selected tau=6 (최종 턴 T2I R@10 최대, 같으면 작은 τ)
+RESULT bmt_mt6: final T2I R@10=0.8734 | per-turn R@10 t1=0.4591 t2=0.6765 t3=0.8734 | corr=0.8909090909090909 nocorr=0.8665480427046264
+  RANK bmt_mt6 T2I(final): R@1=0.5307 R@5=0.8120 R@10=0.8734 R@50=0.9783 MRR@1=0.5307 MRR@5=0.6379 MRR@10=0.6463
+RESULT bmt_mt7: final T2I R@10=0.8670 | per-turn R@10 t1=0.4412 t2=0.6675 t3=0.8670 | corr=0.8863636363636364 nocorr=0.8594306049822064
+  RANK bmt_mt7 T2I(final): R@1=0.5230 R@5=0.8056 R@10=0.8670 R@50=0.9744 MRR@1=0.5230 MRR@5=0.6304 MRR@10=0.6388
+  mt7 kept per turn (test, tau=6): {"n_kept": {"t1": 5.09846547314578, "t2": 1.7966751918158568, "t3": 2.237851662404092}, "n_kept_keywords": {"t1": 2.946291560102302, "t2": 0.9629156010230179, "t3": 1.4757033248081841}, "n_kept_answers": {"t1": 2.152173913043478, "t2": 0.8337595907928389, "t3": 0.7621483375959079}, "share_no_expansion": {"t1": 0.05115089514066496, "t2": 0.44884910485933505, "t3": 0.39641943734015345}}
+TABLE row | final R@1 R@5 R@10 R@50 MRR@10 | per-turn R@10 t1 t2 t3
+TABLE mt0 | 0.1240 0.2724 0.3427 0.5844 0.1874 | 0.4425 0.3747 0.3427
+TABLE mt1 | 0.5601 0.8095 0.8977 0.9757 0.6690 | 0.4425 0.7263 0.8977
+TABLE mt2 | 0.3517 0.6368 0.7391 0.9233 0.4679 | 0.4425 0.5652 0.7391
+TABLE mt3 | 0.5652 0.8146 0.8964 0.9783 0.6712 | 0.4488 0.7263 0.8964
+TABLE mt4 | 0.5064 0.7673 0.8517 0.9629 0.6133 | 0.4284 0.6701 0.8517
+TABLE mt5 | 0.5179 0.7711 0.8619 0.9693 0.6223 | 0.4271 0.6816 0.8619
+TABLE mt6 | 0.5307 0.8120 0.8734 0.9783 0.6463 | 0.4591 0.6765 0.8734
+TABLE mt7 | 0.5230 0.8056 0.8670 0.9744 0.6388 | 0.4412 0.6675 0.8670
+TABLE ref | 0.5857 0.8402 0.9054 0.9783 0.6907 | 0.9054
+CACHE bmt_m1 hits=7932 misses=0 | bmt_memory_haiku hits=2173 misses=0 | bmt_memory_qwen3_8b hits=6852 misses=0 | m1_struct4(원 질의) val hits=268 misses=0 test hits=876 misses=0 | bmt_cqr hits=2865 misses=0
+HAIKU_CALLS_THIS_RUN 0
+end_time: 2026-11-24 01:06:38 KST

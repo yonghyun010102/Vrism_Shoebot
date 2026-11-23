@@ -9,7 +9,7 @@
 import collections, json, os, re, zipfile
 import xml.etree.ElementTree as ET
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RAW = os.path.join(ROOT, "data", "raw")
 ENT = os.path.join(RAW, "flickr30k_entities")
 OUT = os.path.join(ROOT, "data", "flickr30k_entities")

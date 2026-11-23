@@ -1,0 +1,75 @@
+{
+ "split": "test",
+ "n_queries": 876,
+ "n_with_history": 845,
+ "n_missing": 31,
+ "n_passed_try0": 772,
+ "n_retried": 104,
+ "n_passed_try1": 73,
+ "candidate_split": "val",
+ "n_candidate_db_items": 412,
+ "n_candidates": 30,
+ "n_pick": 5,
+ "counts": {
+  "missing": 31,
+  "try0_code_history_duplicate_id": 2,
+  "try0_code_history_id_not_in_candidates": 15,
+  "try0_code_rejected": 17,
+  "try0_generated": 876,
+  "try0_judge_attribute_incoherent": 13,
+  "try0_judge_format_violation": 31,
+  "try0_judge_profile_contradiction": 60,
+  "try0_judge_rejected": 87,
+  "try0_passed": 772,
+  "try1_code_history_id_not_in_candidates": 2,
+  "try1_code_rejected": 2,
+  "try1_generated": 104,
+  "try1_judge_attribute_incoherent": 4,
+  "try1_judge_format_violation": 2,
+  "try1_judge_profile_contradiction": 29,
+  "try1_judge_rejected": 29,
+  "try1_passed": 73
+ },
+ "attr_k_distribution": {
+  "1": 273,
+  "2": 300,
+  "0": 303
+ },
+ "attr_category_distribution": {
+  "체형": 217,
+  "스타일 취향": 212,
+  "상황 컨텍스트": 226,
+  "감성 키워드": 218
+ },
+ "interaction_type_distribution": {
+  "구매": 1642,
+  "좋아요": 925,
+  "조회": 1658
+ },
+ "history_item_category_distribution": {
+  "dress": 37,
+  "top": 1455,
+  "other": 253,
+  "accessory": 422,
+  "outerwear": 407,
+  "shoes": 225,
+  "hat": 541,
+  "bottom": 730,
+  "bag": 155
+ },
+ "n_distinct_history_items": 393,
+ "history_text_chars_mean": 137.7,
+ "profile_text_chars_mean": 85.0,
+ "leak_check_copy_ratio_gold_visual_mean": 0.0065,
+ "leak_check_copy_ratio_other_visual_mean": 0.0026,
+ "models": {
+  "generate": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "judge": "Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+ },
+ "cache_calls": {
+  "bp_build_history": [
+   14,
+   1927
+  ]
+ }
+}
