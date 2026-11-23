@@ -1,0 +1,32 @@
+start_time: 2026-11-24 01:19:25 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, lora=checkpoints/ft2, load 31.9s) | M1=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+VAL e0_raw_unstruct: T2I=0.9590 I2T=0.9945 (N=268, pool=300)
+VAL alpha=0.0 gamma=0.0: T2I=0.9403 I2T=0.9779
+VAL alpha=0.0 gamma=0.5: T2I=0.9440 I2T=0.9392
+VAL alpha=0.0 gamma=1.0: T2I=0.9440 I2T=0.9006
+VAL alpha=0.5 gamma=0.0: T2I=0.9403 I2T=0.9779
+VAL alpha=0.5 gamma=0.5: T2I=0.8993 I2T=0.8398
+VAL alpha=0.5 gamma=1.0: T2I=0.8396 I2T=0.6630
+VAL alpha=1.0 gamma=0.0: T2I=0.9403 I2T=0.9779
+VAL alpha=1.0 gamma=0.5: T2I=0.7463 I2T=0.5967
+VAL alpha=1.0 gamma=1.0: T2I=0.6381 I2T=0.4033
+VAL selected alpha=0.0 gamma=0.5
+VAL hybrid lambda=0.25: T2I=0.9552 I2T=0.9779
+VAL hybrid lambda=0.5: T2I=0.9590 I2T=0.9945
+VAL hybrid lambda=0.75: T2I=0.9590 I2T=0.9945
+VAL selected lambda=0.5
+RESULT exp_b_ft2_e0_raw_unstruct: T2I=0.8950 I2T=0.9121 mean=0.9035 shoes=1.0 time=0.024s online==batch False
+  RANK exp_b_ft2_e0_raw_unstruct T2I: R@1=0.5582 R@5=0.8311 R@10=0.8950 R@50=0.9783 MRR@1=0.5582 MRR@5=0.6641 MRR@10=0.6730
+  RANK exp_b_ft2_e0_raw_unstruct I2T: R@1=0.6075 R@5=0.8524 R@10=0.9121 R@50=0.9874 MRR@1=0.6075 MRR@5=0.7030 MRR@10=0.7109
+RESULT exp_b_ft2_e1_struct_uniform: T2I=0.8402 I2T=0.7630 mean=0.8016 shoes=0.9393939393939394 time=1.007s online==batch False
+  RANK exp_b_ft2_e1_struct_uniform T2I: R@1=0.4007 R@5=0.7112 R@10=0.8402 R@50=0.9703 MRR@1=0.4007 MRR@5=0.5159 MRR@10=0.5329
+  RANK exp_b_ft2_e1_struct_uniform I2T: R@1=0.3391 R@5=0.6028 R@10=0.7630 R@50=0.9419 MRR@1=0.3391 MRR@5=0.4377 MRR@10=0.4593
+RESULT exp_b_ft2_e2_struct_weighted: T2I=0.8550 I2T=0.8713 mean=0.8631 shoes=0.9696969696969697 time=1.005s online==batch False
+  RANK exp_b_ft2_e2_struct_weighted T2I: R@1=0.4224 R@5=0.7397 R@10=0.8550 R@50=0.9715 MRR@1=0.4224 MRR@5=0.5392 MRR@10=0.5543
+  RANK exp_b_ft2_e2_struct_weighted I2T: R@1=0.4631 R@5=0.7724 R@10=0.8713 R@50=0.9576 MRR@1=0.4631 MRR@5=0.5749 MRR@10=0.5888
+RESULT exp_b_ft2_e3_hybrid: T2I=0.8984 I2T=0.9089 mean=0.9037 shoes=0.9696969696969697 time=1.007s online==batch False
+  RANK exp_b_ft2_e3_hybrid T2I: R@1=0.5868 R@5=0.8527 R@10=0.8984 R@50=0.9783 MRR@1=0.5868 MRR@5=0.6918 MRR@10=0.6983
+  RANK exp_b_ft2_e3_hybrid I2T: R@1=0.5777 R@5=0.8462 R@10=0.9089 R@50=0.9780 MRR@1=0.5777 MRR@5=0.6850 MRR@10=0.6939
+end_time: 2026-11-24 01:21:59 KST

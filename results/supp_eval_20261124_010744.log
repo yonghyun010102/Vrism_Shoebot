@@ -1,0 +1,446 @@
+=== Vrism Shoebot 계획서 항목 보강 실험 재평가 (20261124_010744) ===
+host: cloud-hfRIOw
+NVIDIA B300 SXM6 PC, 275040 MiB, 580.196.07
+--- Y1 백본 비교 (이미지 모드 원문 검색: 질의 텍스트 ↔ 상품·사진 이미지) + Y1·Y2 fine-tuning 인코더 (img_ft1, img_ft2) ---
+start_time: 2026-11-24 01:07:46 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: patrickjohncyh/fashion-clip@7e3ba62ce16b379a1ab479346b66f192e76f51b7 (fp32, text max 77 tokens, batch=64, load 0.5s) | instruction="Represent the user's input." (Qwen3-VL) | mode=image raw retrieval
+RESULT exp_a_bb_fashionclip_img: T2I=0.1096 I2T=0.1279 mean=0.1187 (N_T2I=219, N_I2T=219, pool=219)
+  RANK exp_a_bb_fashionclip_img T2I: R@1=0.0046 R@5=0.0457 R@10=0.1096 R@50=0.3151 MRR@1=0.0046 MRR@5=0.0154 MRR@10=0.0239
+  RANK exp_a_bb_fashionclip_img I2T: R@1=0.0183 R@5=0.0502 R@10=0.1279 R@50=0.2785 MRR@1=0.0183 MRR@5=0.0275 MRR@10=0.0380
+RESULT exp_b_bb_fashionclip_img: T2I=0.0251 I2T=0.0204 mean=0.0228 (N_T2I=876, N_I2T=637, pool=1000)
+  RANK exp_b_bb_fashionclip_img T2I: R@1=0.0011 R@5=0.0137 R@10=0.0251 R@50=0.0719 MRR@1=0.0011 MRR@5=0.0052 MRR@10=0.0066
+  RANK exp_b_bb_fashionclip_img I2T: R@1=0.0047 R@5=0.0110 R@10=0.0204 R@50=0.1099 MRR@1=0.0047 MRR@5=0.0060 MRR@10=0.0071
+end_time: 2026-11-24 01:08:32 KST
+start_time: 2026-11-24 01:08:34 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-2B@9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda (bf16, batch=16, load 8.8s) | instruction="Represent the user's input." (Qwen3-VL) | mode=image raw retrieval
+RESULT exp_a_bb_2B_img: T2I=0.8584 I2T=0.8904 mean=0.8744 (N_T2I=219, N_I2T=219, pool=219)
+  RANK exp_a_bb_2B_img T2I: R@1=0.4658 R@5=0.7489 R@10=0.8584 R@50=0.9954 MRR@1=0.4658 MRR@5=0.5762 MRR@10=0.5913
+  RANK exp_a_bb_2B_img I2T: R@1=0.4612 R@5=0.7763 R@10=0.8904 R@50=0.9863 MRR@1=0.4612 MRR@5=0.5864 MRR@10=0.6024
+RESULT exp_b_bb_2B_img: T2I=0.3801 I2T=0.5196 mean=0.4499 (N_T2I=876, N_I2T=637, pool=1000)
+  RANK exp_b_bb_2B_img T2I: R@1=0.1473 R@5=0.3037 R@10=0.3801 R@50=0.6233 MRR@1=0.1473 MRR@5=0.2009 MRR@10=0.2110
+  RANK exp_b_bb_2B_img I2T: R@1=0.2119 R@5=0.4317 R@10=0.5196 R@50=0.7520 MRR@1=0.2119 MRR@5=0.2922 MRR@10=0.3038
+end_time: 2026-11-24 01:09:44 KST
+start_time: 2026-11-24 01:09:47 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 27.1s) | instruction="Represent the user's input." (Qwen3-VL) | mode=image raw retrieval
+RESULT exp_a_bb_8B_img: T2I=0.9680 I2T=0.9087 mean=0.9384 (N_T2I=219, N_I2T=219, pool=219)
+  RANK exp_a_bb_8B_img T2I: R@1=0.6393 R@5=0.9224 R@10=0.9680 R@50=1.0000 MRR@1=0.6393 MRR@5=0.7532 MRR@10=0.7592
+  RANK exp_a_bb_8B_img I2T: R@1=0.5753 R@5=0.8539 R@10=0.9087 R@50=0.9954 MRR@1=0.5753 MRR@5=0.6823 MRR@10=0.6900
+RESULT exp_b_bb_8B_img: T2I=0.4817 I2T=0.5887 mean=0.5352 (N_T2I=876, N_I2T=637, pool=1000)
+  RANK exp_b_bb_8B_img T2I: R@1=0.2123 R@5=0.3973 R@10=0.4817 R@50=0.6667 MRR@1=0.2123 MRR@5=0.2811 MRR@10=0.2925
+  RANK exp_b_bb_8B_img I2T: R@1=0.3030 R@5=0.5008 R@10=0.5887 R@50=0.7865 MRR@1=0.3030 MRR@5=0.3746 MRR@10=0.3868
+end_time: 2026-11-24 01:11:35 KST
+start_time: 2026-11-24 01:11:38 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, lora=checkpoints/ft1, load 34.1s) | instruction="Represent the user's input." (Qwen3-VL) | mode=image raw retrieval
+RESULT exp_a_bb_8B_ft1_img: T2I=0.9954 I2T=0.9863 mean=0.9909 (N_T2I=219, N_I2T=219, pool=219)
+  RANK exp_a_bb_8B_ft1_img T2I: R@1=0.7626 R@5=0.9543 R@10=0.9954 R@50=1.0000 MRR@1=0.7626 MRR@5=0.8437 MRR@10=0.8491
+  RANK exp_a_bb_8B_ft1_img I2T: R@1=0.7763 R@5=0.9498 R@10=0.9863 R@50=1.0000 MRR@1=0.7763 MRR@5=0.8489 MRR@10=0.8538
+RESULT exp_b_bb_8B_ft1_img: T2I=0.5297 I2T=0.6515 mean=0.5906 (N_T2I=876, N_I2T=637, pool=1000)
+  RANK exp_b_bb_8B_ft1_img T2I: R@1=0.2317 R@5=0.4361 R@10=0.5297 R@50=0.7317 MRR@1=0.2317 MRR@5=0.3086 MRR@10=0.3210
+  RANK exp_b_bb_8B_ft1_img I2T: R@1=0.3626 R@5=0.5526 R@10=0.6515 R@50=0.8226 MRR@1=0.3626 MRR@5=0.4350 MRR@10=0.4478
+end_time: 2026-11-24 01:13:15 KST
+start_time: 2026-11-24 01:13:17 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, lora=checkpoints/ft2, load 31.7s) | instruction="Represent the user's input." (Qwen3-VL) | mode=image raw retrieval
+RESULT exp_a_bb_8B_ft2_img: T2I=0.9817 I2T=0.9954 mean=0.9886 (N_T2I=219, N_I2T=219, pool=219)
+  RANK exp_a_bb_8B_ft2_img T2I: R@1=0.7489 R@5=0.9635 R@10=0.9817 R@50=1.0000 MRR@1=0.7489 MRR@5=0.8433 MRR@10=0.8457
+  RANK exp_a_bb_8B_ft2_img I2T: R@1=0.7763 R@5=0.9498 R@10=0.9954 R@50=1.0000 MRR@1=0.7763 MRR@5=0.8492 MRR@10=0.8551
+RESULT exp_b_bb_8B_ft2_img: T2I=0.4589 I2T=0.5636 mean=0.5112 (N_T2I=876, N_I2T=637, pool=1000)
+  RANK exp_b_bb_8B_ft2_img T2I: R@1=0.1838 R@5=0.3642 R@10=0.4589 R@50=0.6621 MRR@1=0.1838 MRR@5=0.2506 MRR@10=0.2629
+  RANK exp_b_bb_8B_ft2_img I2T: R@1=0.2716 R@5=0.4945 R@10=0.5636 R@50=0.7504 MRR@1=0.2716 MRR@5=0.3493 MRR@10=0.3588
+end_time: 2026-11-24 01:14:51 KST
+--- Y1 백본 비교 (텍스트 모드): 현재 파이프라인을 2B·KaLM(1차년도 백본) 인코더로 (α·γ·λ val 재선택) ---
+start_time: 2026-11-24 01:14:54 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-2B@9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda (bf16, batch=16, load 9.0s) | M1=anthropic/claude-haiku-5.5 | M2=anthropic/claude-sonnet-5.5 | fields=['브랜드·가격', '핏·착용감', '기능·용도', '스타일·외형'] | USD_KRW=1400
+field prior p_f = {'브랜드·가격': 0.5451, '핏·착용감': 0.2279, '기능·용도': 0.2093, '스타일·외형': 0.0177}
+VAL s1_raw_unstruct: T2I=0.9495 I2T=0.9274
+VAL alpha=0.0 gamma=0.0: T2I=0.9590 I2T=0.9180 mean=0.9385
+VAL alpha=0.0 gamma=0.5: T2I=0.9432 I2T=0.9180 mean=0.9306
+VAL alpha=0.0 gamma=1.0: T2I=0.9117 I2T=0.7823 mean=0.8470
+VAL alpha=0.5 gamma=0.0: T2I=0.9243 I2T=0.8013 mean=0.8628
+VAL alpha=0.5 gamma=0.5: T2I=0.8549 I2T=0.6498 mean=0.7524
+VAL alpha=0.5 gamma=1.0: T2I=0.8013 I2T=0.4953 mean=0.6483
+VAL alpha=1.0 gamma=0.0: T2I=0.8454 I2T=0.7445 mean=0.7950
+VAL alpha=1.0 gamma=0.5: T2I=0.7319 I2T=0.4984 mean=0.6151
+VAL alpha=1.0 gamma=1.0: T2I=0.7003 I2T=0.4164 mean=0.5584
+VAL selected alpha=0.0 gamma=0.0 → weights {'브랜드·가격': 0.5, '핏·착용감': 0.0, '기능·용도': 0.0, '스타일·외형': 0.5}
+VAL hybrid lambda=0.25: T2I=0.9716 I2T=0.9495 mean=0.9606
+VAL hybrid lambda=0.5: T2I=0.9748 I2T=0.9685 mean=0.9716
+VAL hybrid lambda=0.75: T2I=0.9621 I2T=0.9558 mean=0.9590
+VAL selected lambda=0.5
+RESULT exp_a_2B_s1_raw_unstruct: T2I=0.9498 I2T=0.9543 mean=0.9521
+  RANK exp_a_2B_s1_raw_unstruct T2I: R@1=0.7078 R@5=0.8995 R@10=0.9498 R@50=0.9863 MRR@1=0.7078 MRR@5=0.7855 MRR@10=0.7923
+  RANK exp_a_2B_s1_raw_unstruct I2T: R@1=0.5982 R@5=0.9087 R@10=0.9543 R@50=1.0000 MRR@1=0.5982 MRR@5=0.7184 MRR@10=0.7252
+RESULT exp_a_2B_s2_struct_uniform: T2I=0.8082 I2T=0.7078 mean=0.7580
+  RANK exp_a_2B_s2_struct_uniform T2I: R@1=0.4064 R@5=0.6941 R@10=0.8082 R@50=0.9315 MRR@1=0.4064 MRR@5=0.5088 MRR@10=0.5255
+  RANK exp_a_2B_s2_struct_uniform I2T: R@1=0.3333 R@5=0.5708 R@10=0.7078 R@50=0.9132 MRR@1=0.3333 MRR@5=0.4138 MRR@10=0.4310
+RESULT exp_a_2B_s3_struct_weighted: T2I=0.8311 I2T=0.7991 mean=0.8151
+  RANK exp_a_2B_s3_struct_weighted T2I: R@1=0.5571 R@5=0.7717 R@10=0.8311 R@50=0.9498 MRR@1=0.5571 MRR@5=0.6375 MRR@10=0.6452
+  RANK exp_a_2B_s3_struct_weighted I2T: R@1=0.4521 R@5=0.6758 R@10=0.7991 R@50=0.9452 MRR@1=0.4521 MRR@5=0.5301 MRR@10=0.5468
+RESULT exp_a_2B_s4_hybrid: T2I=0.9498 I2T=0.9406 mean=0.9452
+  RANK exp_a_2B_s4_hybrid T2I: R@1=0.7352 R@5=0.8858 R@10=0.9498 R@50=0.9954 MRR@1=0.7352 MRR@5=0.7989 MRR@10=0.8079
+  RANK exp_a_2B_s4_hybrid I2T: R@1=0.5662 R@5=0.8813 R@10=0.9406 R@50=1.0000 MRR@1=0.5662 MRR@5=0.6929 MRR@10=0.7014
+end_time: 2026-11-24 01:15:18 KST
+start_time: 2026-11-24 01:15:21 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-2B@9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda (bf16, batch=16, load 8.5s) | M1=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+VAL e0_raw_unstruct: T2I=0.9104 I2T=0.8232 (N=268, pool=300)
+VAL alpha=0.0 gamma=0.0: T2I=0.8918 I2T=0.9282
+VAL alpha=0.0 gamma=0.5: T2I=0.8881 I2T=0.8785
+VAL alpha=0.0 gamma=1.0: T2I=0.8657 I2T=0.7238
+VAL alpha=0.5 gamma=0.0: T2I=0.8918 I2T=0.9282
+VAL alpha=0.5 gamma=0.5: T2I=0.8321 I2T=0.6354
+VAL alpha=0.5 gamma=1.0: T2I=0.7313 I2T=0.4033
+VAL alpha=1.0 gamma=0.0: T2I=0.8918 I2T=0.9282
+VAL alpha=1.0 gamma=0.5: T2I=0.6082 I2T=0.3646
+VAL alpha=1.0 gamma=1.0: T2I=0.5373 I2T=0.2597
+VAL selected alpha=0.0 gamma=0.0
+VAL hybrid lambda=0.25: T2I=0.9104 I2T=0.9448
+VAL hybrid lambda=0.5: T2I=0.9291 I2T=0.9282
+VAL hybrid lambda=0.75: T2I=0.9440 I2T=0.8785
+VAL selected lambda=0.75
+RESULT exp_b_2B_e0_raw_unstruct: T2I=0.8265 I2T=0.7017 mean=0.7641 shoes=0.9393939393939394 time=0.020s online==batch False
+  RANK exp_b_2B_e0_raw_unstruct T2I: R@1=0.4874 R@5=0.7409 R@10=0.8265 R@50=0.9543 MRR@1=0.4874 MRR@5=0.5857 MRR@10=0.5971
+  RANK exp_b_2B_e0_raw_unstruct I2T: R@1=0.3077 R@5=0.5918 R@10=0.7017 R@50=0.8681 MRR@1=0.3077 MRR@5=0.4127 MRR@10=0.4278
+RESULT exp_b_2B_e1_struct_uniform: T2I=0.7466 I2T=0.4772 mean=0.6119 shoes=0.8484848484848485 time=1.005s online==batch False
+  RANK exp_b_2B_e1_struct_uniform T2I: R@1=0.3253 R@5=0.6153 R@10=0.7466 R@50=0.9429 MRR@1=0.3253 MRR@5=0.4311 MRR@10=0.4486
+  RANK exp_b_2B_e1_struct_uniform I2T: R@1=0.1758 R@5=0.3579 R@10=0.4772 R@50=0.7896 MRR@1=0.1758 MRR@5=0.2418 MRR@10=0.2580
+RESULT exp_b_2B_e2_struct_weighted: T2I=0.7751 I2T=0.7834 mean=0.7792 shoes=0.9090909090909091 time=1.001s online==batch False
+  RANK exp_b_2B_e2_struct_weighted T2I: R@1=0.3984 R@5=0.6895 R@10=0.7751 R@50=0.9349 MRR@1=0.3984 MRR@5=0.5061 MRR@10=0.5178
+  RANK exp_b_2B_e2_struct_weighted I2T: R@1=0.3830 R@5=0.6766 R@10=0.7834 R@50=0.9309 MRR@1=0.3830 MRR@5=0.4954 MRR@10=0.5094
+RESULT exp_b_2B_e3_hybrid: T2I=0.8482 I2T=0.7724 mean=0.8103 shoes=0.9393939393939394 time=1.003s online==batch False
+  RANK exp_b_2B_e3_hybrid T2I: R@1=0.4989 R@5=0.7705 R@10=0.8482 R@50=0.9578 MRR@1=0.4989 MRR@5=0.6066 MRR@10=0.6169
+  RANK exp_b_2B_e3_hybrid I2T: R@1=0.3658 R@5=0.6625 R@10=0.7724 R@50=0.9152 MRR@1=0.3658 MRR@5=0.4772 MRR@10=0.4921
+end_time: 2026-11-24 01:17:05 KST
+start_time: 2026-11-24 01:17:08 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1@a47218f99a6a455ee1f935ee49f501368ab17c2a (no prompt = 1차년도, batch=64, load 0.8s) | M1=anthropic/claude-haiku-5.5 | M2=anthropic/claude-sonnet-5.5 | fields=['브랜드·가격', '핏·착용감', '기능·용도', '스타일·외형'] | USD_KRW=1400
+field prior p_f = {'브랜드·가격': 0.5451, '핏·착용감': 0.2279, '기능·용도': 0.2093, '스타일·외형': 0.0177}
+VAL s1_raw_unstruct: T2I=0.8549 I2T=0.5079
+VAL alpha=0.0 gamma=0.0: T2I=0.9243 I2T=0.6498 mean=0.7871
+VAL alpha=0.0 gamma=0.5: T2I=0.9085 I2T=0.5836 mean=0.7461
+VAL alpha=0.0 gamma=1.0: T2I=0.8328 I2T=0.4448 mean=0.6388
+VAL alpha=0.5 gamma=0.0: T2I=0.8265 I2T=0.3849 mean=0.6057
+VAL alpha=0.5 gamma=0.5: T2I=0.7256 I2T=0.2776 mean=0.5016
+VAL alpha=0.5 gamma=1.0: T2I=0.6593 I2T=0.2366 mean=0.4479
+VAL alpha=1.0 gamma=0.0: T2I=0.7571 I2T=0.3691 mean=0.5631
+VAL alpha=1.0 gamma=0.5: T2I=0.6372 I2T=0.1956 mean=0.4164
+VAL alpha=1.0 gamma=1.0: T2I=0.5931 I2T=0.1798 mean=0.3864
+VAL selected alpha=0.0 gamma=0.0 → weights {'브랜드·가격': 0.5, '핏·착용감': 0.0, '기능·용도': 0.0, '스타일·외형': 0.5}
+VAL hybrid lambda=0.25: T2I=0.9495 I2T=0.7539 mean=0.8517
+VAL hybrid lambda=0.5: T2I=0.9464 I2T=0.7445 mean=0.8454
+VAL hybrid lambda=0.75: T2I=0.9243 I2T=0.6215 mean=0.7729
+VAL selected lambda=0.25
+RESULT exp_a_kalm_s1_raw_unstruct: T2I=0.8219 I2T=0.7671 mean=0.7945
+  RANK exp_a_kalm_s1_raw_unstruct T2I: R@1=0.5114 R@5=0.7169 R@10=0.8219 R@50=0.9726 MRR@1=0.5114 MRR@5=0.5893 MRR@10=0.6028
+  RANK exp_a_kalm_s1_raw_unstruct I2T: R@1=0.3470 R@5=0.6712 R@10=0.7671 R@50=0.9498 MRR@1=0.3470 MRR@5=0.4644 MRR@10=0.4779
+RESULT exp_a_kalm_s2_struct_uniform: T2I=0.5525 I2T=0.5890 mean=0.5708
+  RANK exp_a_kalm_s2_struct_uniform T2I: R@1=0.2740 R@5=0.4795 R@10=0.5525 R@50=0.8493 MRR@1=0.2740 MRR@5=0.3490 MRR@10=0.3583
+  RANK exp_a_kalm_s2_struct_uniform I2T: R@1=0.2283 R@5=0.4658 R@10=0.5890 R@50=0.8311 MRR@1=0.2283 MRR@5=0.3158 MRR@10=0.3327
+RESULT exp_a_kalm_s3_struct_weighted: T2I=0.6849 I2T=0.6393 mean=0.6621
+  RANK exp_a_kalm_s3_struct_weighted T2I: R@1=0.4064 R@5=0.6027 R@10=0.6849 R@50=0.8721 MRR@1=0.4064 MRR@5=0.4785 MRR@10=0.4900
+  RANK exp_a_kalm_s3_struct_weighted I2T: R@1=0.3151 R@5=0.5616 R@10=0.6393 R@50=0.8676 MRR@1=0.3151 MRR@5=0.4070 MRR@10=0.4174
+RESULT exp_a_kalm_s4_hybrid: T2I=0.7854 I2T=0.7260 mean=0.7557
+  RANK exp_a_kalm_s4_hybrid T2I: R@1=0.4749 R@5=0.7123 R@10=0.7854 R@50=0.9452 MRR@1=0.4749 MRR@5=0.5637 MRR@10=0.5733
+  RANK exp_a_kalm_s4_hybrid I2T: R@1=0.3836 R@5=0.6256 R@10=0.7260 R@50=0.9498 MRR@1=0.3836 MRR@5=0.4715 MRR@10=0.4851
+end_time: 2026-11-24 01:17:20 KST
+start_time: 2026-11-24 01:17:23 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1@a47218f99a6a455ee1f935ee49f501368ab17c2a (no prompt = 1차년도, batch=64, load 0.8s) | M1=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+VAL e0_raw_unstruct: T2I=0.6978 I2T=0.4917 (N=268, pool=300)
+VAL alpha=0.0 gamma=0.0: T2I=0.6119 I2T=0.6685
+VAL alpha=0.0 gamma=0.5: T2I=0.6493 I2T=0.5580
+VAL alpha=0.0 gamma=1.0: T2I=0.6045 I2T=0.3867
+VAL alpha=0.5 gamma=0.0: T2I=0.6119 I2T=0.6685
+VAL alpha=0.5 gamma=0.5: T2I=0.5075 I2T=0.3425
+VAL alpha=0.5 gamma=1.0: T2I=0.4179 I2T=0.2486
+VAL alpha=1.0 gamma=0.0: T2I=0.6119 I2T=0.6685
+VAL alpha=1.0 gamma=0.5: T2I=0.3955 I2T=0.2597
+VAL alpha=1.0 gamma=1.0: T2I=0.3731 I2T=0.2376
+VAL selected alpha=0.0 gamma=0.5
+VAL hybrid lambda=0.25: T2I=0.7015 I2T=0.6354
+VAL hybrid lambda=0.5: T2I=0.7425 I2T=0.6188
+VAL hybrid lambda=0.75: T2I=0.7313 I2T=0.5635
+VAL selected lambda=0.5
+RESULT exp_b_kalm_e0_raw_unstruct: T2I=0.5537 I2T=0.3030 mean=0.4283 shoes=0.7272727272727273 time=0.012s online==batch False
+  RANK exp_b_kalm_e0_raw_unstruct T2I: R@1=0.1815 R@5=0.4384 R@10=0.5537 R@50=0.7911 MRR@1=0.1815 MRR@5=0.2769 MRR@10=0.2923
+  RANK exp_b_kalm_e0_raw_unstruct I2T: R@1=0.1209 R@5=0.2402 R@10=0.3030 R@50=0.5290 MRR@1=0.1209 MRR@5=0.1629 MRR@10=0.1711
+RESULT exp_b_kalm_e1_struct_uniform: T2I=0.3984 I2T=0.2025 mean=0.3005 shoes=0.3939393939393939 time=0.995s online==batch False
+  RANK exp_b_kalm_e1_struct_uniform T2I: R@1=0.1301 R@5=0.2945 R@10=0.3984 R@50=0.6667 MRR@1=0.1301 MRR@5=0.1874 MRR@10=0.2013
+  RANK exp_b_kalm_e1_struct_uniform I2T: R@1=0.0722 R@5=0.1570 R@10=0.2025 R@50=0.5024 MRR@1=0.0722 MRR@5=0.1011 MRR@10=0.1072
+RESULT exp_b_kalm_e2_struct_weighted: T2I=0.4532 I2T=0.3909 mean=0.4220 shoes=0.5454545454545454 time=0.996s online==batch True
+  RANK exp_b_kalm_e2_struct_weighted T2I: R@1=0.1450 R@5=0.3345 R@10=0.4532 R@50=0.7272 MRR@1=0.1450 MRR@5=0.2106 MRR@10=0.2261
+  RANK exp_b_kalm_e2_struct_weighted I2T: R@1=0.1256 R@5=0.3077 R@10=0.3909 R@50=0.6735 MRR@1=0.1256 MRR@5=0.1895 MRR@10=0.2002
+RESULT exp_b_kalm_e3_hybrid: T2I=0.5879 I2T=0.4192 mean=0.5035 shoes=0.7575757575757576 time=0.995s online==batch True
+  RANK exp_b_kalm_e3_hybrid T2I: R@1=0.2295 R@5=0.4874 R@10=0.5879 R@50=0.8345 MRR@1=0.2295 MRR@5=0.3224 MRR@10=0.3357
+  RANK exp_b_kalm_e3_hybrid I2T: R@1=0.1586 R@5=0.3391 R@10=0.4192 R@50=0.6860 MRR@1=0.1586 MRR@5=0.2267 MRR@10=0.2369
+end_time: 2026-11-24 01:18:25 KST
+--- hyb_ft2: FT-2 인코더를 현재 하이브리드 파이프라인에 (α·γ·λ val 재선택) ---
+start_time: 2026-11-24 01:18:27 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, lora=checkpoints/ft2, load 31.2s) | M1=anthropic/claude-haiku-5.5 | M2=anthropic/claude-sonnet-5.5 | fields=['브랜드·가격', '핏·착용감', '기능·용도', '스타일·외형'] | USD_KRW=1400
+field prior p_f = {'브랜드·가격': 0.5451, '핏·착용감': 0.2279, '기능·용도': 0.2093, '스타일·외형': 0.0177}
+VAL s1_raw_unstruct: T2I=1.0000 I2T=1.0000
+VAL alpha=0.0 gamma=0.0: T2I=0.9811 I2T=0.9369 mean=0.9590
+VAL alpha=0.0 gamma=0.5: T2I=0.9842 I2T=0.9432 mean=0.9637
+VAL alpha=0.0 gamma=1.0: T2I=0.9653 I2T=0.8738 mean=0.9196
+VAL alpha=0.5 gamma=0.0: T2I=0.9401 I2T=0.6498 mean=0.7950
+VAL alpha=0.5 gamma=0.5: T2I=0.8833 I2T=0.5931 mean=0.7382
+VAL alpha=0.5 gamma=1.0: T2I=0.7571 I2T=0.4984 mean=0.6278
+VAL alpha=1.0 gamma=0.0: T2I=0.8170 I2T=0.5836 mean=0.7003
+VAL alpha=1.0 gamma=0.5: T2I=0.6751 I2T=0.4322 mean=0.5536
+VAL alpha=1.0 gamma=1.0: T2I=0.6372 I2T=0.3880 mean=0.5126
+VAL selected alpha=0.0 gamma=0.5 → weights {'브랜드·가격': 0.3333, '핏·착용감': 0.1667, '기능·용도': 0.1667, '스타일·외형': 0.3333}
+VAL hybrid lambda=0.25: T2I=0.9905 I2T=0.9905 mean=0.9905
+VAL hybrid lambda=0.5: T2I=0.9937 I2T=0.9937 mean=0.9937
+VAL hybrid lambda=0.75: T2I=0.9937 I2T=1.0000 mean=0.9968
+VAL selected lambda=0.75
+RESULT exp_a_ft2_s1_raw_unstruct: T2I=0.9817 I2T=0.9909 mean=0.9863
+  RANK exp_a_ft2_s1_raw_unstruct T2I: R@1=0.8584 R@5=0.9726 R@10=0.9817 R@50=1.0000 MRR@1=0.8584 MRR@5=0.9083 MRR@10=0.9097
+  RANK exp_a_ft2_s1_raw_unstruct I2T: R@1=0.8904 R@5=0.9726 R@10=0.9909 R@50=1.0000 MRR@1=0.8904 MRR@5=0.9252 MRR@10=0.9278
+RESULT exp_a_ft2_s2_struct_uniform: T2I=0.9087 I2T=0.7534 mean=0.8311
+  RANK exp_a_ft2_s2_struct_uniform T2I: R@1=0.5479 R@5=0.8219 R@10=0.9087 R@50=0.9726 MRR@1=0.5479 MRR@5=0.6486 MRR@10=0.6610
+  RANK exp_a_ft2_s2_struct_uniform I2T: R@1=0.4018 R@5=0.6438 R@10=0.7534 R@50=0.9315 MRR@1=0.4018 MRR@5=0.4947 MRR@10=0.5098
+RESULT exp_a_ft2_s3_struct_weighted: T2I=0.9635 I2T=0.7854 mean=0.8744
+  RANK exp_a_ft2_s3_struct_weighted T2I: R@1=0.7260 R@5=0.9361 R@10=0.9635 R@50=0.9954 MRR@1=0.7260 MRR@5=0.8097 MRR@10=0.8139
+  RANK exp_a_ft2_s3_struct_weighted I2T: R@1=0.4521 R@5=0.6986 R@10=0.7854 R@50=0.9498 MRR@1=0.4521 MRR@5=0.5448 MRR@10=0.5563
+RESULT exp_a_ft2_s4_hybrid: T2I=0.9817 I2T=0.9863 mean=0.9840
+  RANK exp_a_ft2_s4_hybrid T2I: R@1=0.8676 R@5=0.9726 R@10=0.9817 R@50=1.0000 MRR@1=0.8676 MRR@5=0.9140 MRR@10=0.9152
+  RANK exp_a_ft2_s4_hybrid I2T: R@1=0.8630 R@5=0.9726 R@10=0.9863 R@50=1.0000 MRR@1=0.8630 MRR@5=0.9100 MRR@10=0.9116
+end_time: 2026-11-24 01:19:22 KST
+start_time: 2026-11-24 01:19:25 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, lora=checkpoints/ft2, load 31.9s) | M1=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+VAL e0_raw_unstruct: T2I=0.9590 I2T=0.9945 (N=268, pool=300)
+VAL alpha=0.0 gamma=0.0: T2I=0.9403 I2T=0.9779
+VAL alpha=0.0 gamma=0.5: T2I=0.9440 I2T=0.9392
+VAL alpha=0.0 gamma=1.0: T2I=0.9440 I2T=0.9006
+VAL alpha=0.5 gamma=0.0: T2I=0.9403 I2T=0.9779
+VAL alpha=0.5 gamma=0.5: T2I=0.8993 I2T=0.8398
+VAL alpha=0.5 gamma=1.0: T2I=0.8396 I2T=0.6630
+VAL alpha=1.0 gamma=0.0: T2I=0.9403 I2T=0.9779
+VAL alpha=1.0 gamma=0.5: T2I=0.7463 I2T=0.5967
+VAL alpha=1.0 gamma=1.0: T2I=0.6381 I2T=0.4033
+VAL selected alpha=0.0 gamma=0.5
+VAL hybrid lambda=0.25: T2I=0.9552 I2T=0.9779
+VAL hybrid lambda=0.5: T2I=0.9590 I2T=0.9945
+VAL hybrid lambda=0.75: T2I=0.9590 I2T=0.9945
+VAL selected lambda=0.5
+RESULT exp_b_ft2_e0_raw_unstruct: T2I=0.8950 I2T=0.9121 mean=0.9035 shoes=1.0 time=0.024s online==batch False
+  RANK exp_b_ft2_e0_raw_unstruct T2I: R@1=0.5582 R@5=0.8311 R@10=0.8950 R@50=0.9783 MRR@1=0.5582 MRR@5=0.6641 MRR@10=0.6730
+  RANK exp_b_ft2_e0_raw_unstruct I2T: R@1=0.6075 R@5=0.8524 R@10=0.9121 R@50=0.9874 MRR@1=0.6075 MRR@5=0.7030 MRR@10=0.7109
+RESULT exp_b_ft2_e1_struct_uniform: T2I=0.8402 I2T=0.7630 mean=0.8016 shoes=0.9393939393939394 time=1.007s online==batch False
+  RANK exp_b_ft2_e1_struct_uniform T2I: R@1=0.4007 R@5=0.7112 R@10=0.8402 R@50=0.9703 MRR@1=0.4007 MRR@5=0.5159 MRR@10=0.5329
+  RANK exp_b_ft2_e1_struct_uniform I2T: R@1=0.3391 R@5=0.6028 R@10=0.7630 R@50=0.9419 MRR@1=0.3391 MRR@5=0.4377 MRR@10=0.4593
+RESULT exp_b_ft2_e2_struct_weighted: T2I=0.8550 I2T=0.8713 mean=0.8631 shoes=0.9696969696969697 time=1.005s online==batch False
+  RANK exp_b_ft2_e2_struct_weighted T2I: R@1=0.4224 R@5=0.7397 R@10=0.8550 R@50=0.9715 MRR@1=0.4224 MRR@5=0.5392 MRR@10=0.5543
+  RANK exp_b_ft2_e2_struct_weighted I2T: R@1=0.4631 R@5=0.7724 R@10=0.8713 R@50=0.9576 MRR@1=0.4631 MRR@5=0.5749 MRR@10=0.5888
+RESULT exp_b_ft2_e3_hybrid: T2I=0.8984 I2T=0.9089 mean=0.9037 shoes=0.9696969696969697 time=1.007s online==batch False
+  RANK exp_b_ft2_e3_hybrid T2I: R@1=0.5868 R@5=0.8527 R@10=0.8984 R@50=0.9783 MRR@1=0.5868 MRR@5=0.6918 MRR@10=0.6983
+  RANK exp_b_ft2_e3_hybrid I2T: R@1=0.5777 R@5=0.8462 R@10=0.9089 R@50=0.9780 MRR@1=0.5777 MRR@5=0.6850 MRR@10=0.6939
+end_time: 2026-11-24 01:21:59 KST
+--- Y2 개인화 B-P: B 질의 + 합성 이력 (p0 = e3, p1 = e3 + μ·이력 선호), Personalization score ---
+start_time: 2026-11-24 01:22:02 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 26.5s) | M1=anthropic/claude-haiku-5.5 | pref_parse=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+scoring: batch (질의 일괄 인코딩). T2I/I2T 모두 일괄 계산. offline=True
+VAL alpha=0.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=0.0 gamma=0.5: T2I=0.9291 I2T=0.9392
+VAL alpha=0.0 gamma=1.0: T2I=0.9254 I2T=0.8398
+VAL alpha=0.5 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=0.5 gamma=0.5: T2I=0.9216 I2T=0.7901
+VAL alpha=0.5 gamma=1.0: T2I=0.8433 I2T=0.4972
+VAL alpha=1.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=1.0 gamma=0.5: T2I=0.7351 I2T=0.4365
+VAL alpha=1.0 gamma=1.0: T2I=0.6642 I2T=0.3315
+VAL selected alpha=0.0 gamma=0.5
+VAL hybrid lambda=0.25: T2I=0.9478 I2T=0.9724
+VAL hybrid lambda=0.5: T2I=0.9627 I2T=0.9779
+VAL hybrid lambda=0.75: T2I=0.9590 I2T=0.9724
+VAL selected lambda=0.5
+item crop embeddings: val (412, 4096), test (1334, 4096)
+HISTORY val: queries=268 with_history=263 missing=5 nonempty_pref=263
+HISTORY test: queries=876 with_history=845 missing=31 nonempty_pref=845
+VAL p0 (e3): T2I=0.9627 I2T=0.9779 pers=0.2740
+VAL p1 mu=0.1: T2I=0.9701 I2T=0.9834 pers=0.2761 | T2I R@1=0.7164 R@5=0.9067 R@10=0.9701 R@50=0.9963 MRR@1=0.7164 MRR@5=0.7905 MRR@10=0.7998
+VAL p1 mu=0.25: T2I=0.9739 I2T=0.9834 pers=0.2784 | T2I R@1=0.7276 R@5=0.9291 R@10=0.9739 R@50=0.9963 MRR@1=0.7276 MRR@5=0.8045 MRR@10=0.8110
+VAL p1 mu=0.5: T2I=0.9701 I2T=0.9724 pers=0.2831 | T2I R@1=0.7388 R@5=0.9216 R@10=0.9701 R@50=1.0000 MRR@1=0.7388 MRR@5=0.8081 MRR@10=0.8151
+VAL selected mu=0.25 (T2I R@10 기준, 동점이면 작은 μ)
+RESULT bp_e0_raw_unstruct: T2I=0.8916 I2T=0.8995 mean=0.8955 pers=0.2723 (N_pers=845/845)
+  RANK bp_e0_raw_unstruct T2I: R@1=0.5776 R@5=0.8333 R@10=0.8916 R@50=0.9772 MRR@1=0.5776 MRR@5=0.6773 MRR@10=0.6852
+  RANK bp_e0_raw_unstruct I2T: R@1=0.5212 R@5=0.8430 R@10=0.8995 R@50=0.9765 MRR@1=0.5212 MRR@5=0.6471 MRR@10=0.6547
+RESULT bp_p0_e3: T2I=0.9075 I2T=0.8917 mean=0.8996 pers=0.2730 (N_pers=845/845)
+  RANK bp_p0_e3 T2I: R@1=0.5913 R@5=0.8425 R@10=0.9075 R@50=0.9806 MRR@1=0.5913 MRR@5=0.6859 MRR@10=0.6948
+  RANK bp_p0_e3 I2T: R@1=0.5447 R@5=0.8132 R@10=0.8917 R@50=0.9765 MRR@1=0.5447 MRR@5=0.6516 MRR@10=0.6624
+RESULT bp_p1_e3_pref: T2I=0.9212 I2T=0.8885 mean=0.9049 pers=0.2781 (N_pers=845/845)
+  RANK bp_p1_e3_pref T2I: R@1=0.6039 R@5=0.8550 R@10=0.9212 R@50=0.9817 MRR@1=0.6039 MRR@5=0.7049 MRR@10=0.7138
+  RANK bp_p1_e3_pref I2T: R@1=0.5385 R@5=0.8116 R@10=0.8885 R@50=0.9733 MRR@1=0.5385 MRR@5=0.6472 MRR@10=0.6580
+RESULT bp_bb_8B_img: T2I=0.4817 I2T=0.5887 mean=0.5352 pers=0.2458 (N_pers=845/845)
+  RANK bp_bb_8B_img T2I: R@1=0.2123 R@5=0.3973 R@10=0.4817 R@50=0.6667 MRR@1=0.2123 MRR@5=0.2811 MRR@10=0.2925
+  RANK bp_bb_8B_img I2T: R@1=0.3030 R@5=0.5008 R@10=0.5887 R@50=0.7865 MRR@1=0.3030 MRR@5=0.3746 MRR@10=0.3868
+CACHE m1_struct4 hits/misses: val 268/0, test 876/0 | bp_pref_parse hits/misses: val 263/0, test 845/0
+end_time: 2026-11-24 01:24:45 KST
+--- Y2 멀티턴 B-MT: 3턴 대화 (mt0~mt2 현재 파이프라인, mt3~mt5 필드 메모리, mt5 = IHDec) ---
+start_time: 2026-11-24 01:24:48 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 27.5s) | M1=anthropic/claude-haiku-5.5 | tracker: Haiku=anthropic/claude-haiku-5.5, Qwen=('Qwen/Qwen3-8B', 'b968826d9c46dd6066d109eabc6255188de91218') | offline=True
+VAL(B) alpha=0.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=0.0 gamma=0.5: T2I=0.9291 I2T=0.9392
+VAL(B) alpha=0.0 gamma=1.0: T2I=0.9254 I2T=0.8398
+VAL(B) alpha=0.5 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=0.5 gamma=0.5: T2I=0.9216 I2T=0.7901
+VAL(B) alpha=0.5 gamma=1.0: T2I=0.8433 I2T=0.4972
+VAL(B) alpha=1.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL(B) alpha=1.0 gamma=0.5: T2I=0.7351 I2T=0.4365
+VAL(B) alpha=1.0 gamma=1.0: T2I=0.6642 I2T=0.3315
+VAL(B) hybrid lambda=0.25: T2I=0.9478 I2T=0.9724
+VAL(B) hybrid lambda=0.5: T2I=0.9627 I2T=0.9779
+VAL(B) hybrid lambda=0.75: T2I=0.9590 I2T=0.9724
+VAL(B) selected alpha=0.0 gamma=0.5 lambda=0.5  (exp_b 와 같은 선택 코드)
+dialogs: test=782 (of 876 B queries) val=240 (of 268)
+ref (B test 전체 876개, 일괄 경로) e3 T2I R@10=0.9075
+RESULT bmt_ref: final T2I R@10=0.9054 | per-turn R@10 t3=0.9054 | corr=0.9227272727272727 nocorr=0.8985765124555161
+  RANK bmt_ref T2I(final): R@1=0.5857 R@5=0.8402 R@10=0.9054 R@50=0.9783 MRR@1=0.5857 MRR@5=0.6818 MRR@10=0.6907
+M1 (bmt_m1) unique texts=5196 hits=5196 misses=0
+RESULT bmt_mt0: final T2I R@10=0.3427 | per-turn R@10 t1=0.4425 t2=0.3747 t3=0.3427 | corr=0.38181818181818183 nocorr=0.3274021352313167
+  RANK bmt_mt0 T2I(final): R@1=0.1240 R@5=0.2724 R@10=0.3427 R@50=0.5844 MRR@1=0.1240 MRR@5=0.1779 MRR@10=0.1874
+RESULT bmt_mt1: final T2I R@10=0.8977 | per-turn R@10 t1=0.4425 t2=0.7263 t3=0.8977 | corr=0.9090909090909091 nocorr=0.8932384341637011
+  RANK bmt_mt1 T2I(final): R@1=0.5601 R@5=0.8095 R@10=0.8977 R@50=0.9757 MRR@1=0.5601 MRR@5=0.6568 MRR@10=0.6690
+RESULT bmt_mt2: final T2I R@10=0.7391 | per-turn R@10 t1=0.4425 t2=0.5652 t3=0.7391 | corr=0.7681818181818182 nocorr=0.7277580071174378
+  RANK bmt_mt2 T2I(final): R@1=0.3517 R@5=0.6368 R@10=0.7391 R@50=0.9233 MRR@1=0.3517 MRR@5=0.4548 MRR@10=0.4679
+mt3 memory cache (bmt_memory_haiku): hits=2173 misses=0
+RESULT bmt_mt3: final T2I R@10=0.8964 | per-turn R@10 t1=0.4488 t2=0.7263 t3=0.8964 | corr=0.9045454545454545 nocorr=0.8932384341637011
+  RANK bmt_mt3 T2I(final): R@1=0.5652 R@5=0.8146 R@10=0.8964 R@50=0.9783 MRR@1=0.5652 MRR@5=0.6598 MRR@10=0.6712
+RESULT bmt_mt4: final T2I R@10=0.8517 | per-turn R@10 t1=0.4284 t2=0.6701 t3=0.8517 | corr=0.8636363636363636 nocorr=0.8469750889679716
+  RANK bmt_mt4 T2I(final): R@1=0.5064 R@5=0.7673 R@10=0.8517 R@50=0.9629 MRR@1=0.5064 MRR@5=0.6018 MRR@10=0.6133
+VAL(B-MT) mt5 beta=300: final T2I R@10=0.9208 per-turn 0.6792 0.8083 0.9208 activation=0.3514 (N=240)
+VAL(B-MT) mt5 beta=800: final T2I R@10=0.9250 per-turn 0.6833 0.8125 0.9250 activation=0.3477 (N=240)
+VAL(B-MT) mt5 beta=1300: final T2I R@10=0.9208 per-turn 0.6625 0.8083 0.9208 activation=0.3512 (N=240)
+VAL(B-MT) selected beta=800 (최종 턴 T2I R@10 최대, 같으면 작은 β)
+RESULT bmt_mt5: final T2I R@10=0.8619 | per-turn R@10 t1=0.4271 t2=0.6816 t3=0.8619 | corr=0.8636363636363636 nocorr=0.8612099644128114 activation=0.3525 beta=800
+  RANK bmt_mt5 T2I(final): R@1=0.5179 R@5=0.7711 R@10=0.8619 R@50=0.9693 MRR@1=0.5179 MRR@5=0.6101 MRR@10=0.6223
+GuideCQR Q_baseline cache (bmt_cqr): unique=692 hits=692 misses=0
+GuideCQR Q_baseline cache (bmt_cqr): unique=2173 hits=2173 misses=0
+M1 (bmt_m1) on Q_baseline: unique=2736 | bmt_m1 total hits=7932 misses=0
+VAL(B-MT) mt6 (참고, 선택 없음): final T2I R@10=0.9417 per-turn 0.6833 0.8167 0.9417 (N=240)
+VAL(B-MT) mt7 FilterScore 분포 (후보 17274개): mean=5.04 p10=4.06 p50=4.93 p90=6.18
+VAL(B-MT) mt7 tau=4: final T2I R@10=0.9208 per-turn 0.6875 0.8083 0.9208 kept/turn=18.23 18.90 20.23 (N=240)
+VAL(B-MT) mt7 tau=5: final T2I R@10=0.9250 per-turn 0.6917 0.8083 0.9250 kept/turn=10.52 7.81 10.61 (N=240)
+VAL(B-MT) mt7 tau=6: final T2I R@10=0.9375 per-turn 0.6875 0.8125 0.9375 kept/turn=4.62 1.15 1.73 (N=240)
+VAL(B-MT) selected tau=6 (최종 턴 T2I R@10 최대, 같으면 작은 τ)
+RESULT bmt_mt6: final T2I R@10=0.8734 | per-turn R@10 t1=0.4591 t2=0.6765 t3=0.8734 | corr=0.8909090909090909 nocorr=0.8665480427046264
+  RANK bmt_mt6 T2I(final): R@1=0.5307 R@5=0.8120 R@10=0.8734 R@50=0.9783 MRR@1=0.5307 MRR@5=0.6379 MRR@10=0.6463
+RESULT bmt_mt7: final T2I R@10=0.8670 | per-turn R@10 t1=0.4412 t2=0.6675 t3=0.8670 | corr=0.8863636363636364 nocorr=0.8594306049822064
+  RANK bmt_mt7 T2I(final): R@1=0.5230 R@5=0.8056 R@10=0.8670 R@50=0.9744 MRR@1=0.5230 MRR@5=0.6304 MRR@10=0.6388
+  mt7 kept per turn (test, tau=6): {"n_kept": {"t1": 5.09846547314578, "t2": 1.7966751918158568, "t3": 2.237851662404092}, "n_kept_keywords": {"t1": 2.946291560102302, "t2": 0.9629156010230179, "t3": 1.4757033248081841}, "n_kept_answers": {"t1": 2.152173913043478, "t2": 0.8337595907928389, "t3": 0.7621483375959079}, "share_no_expansion": {"t1": 0.05115089514066496, "t2": 0.44884910485933505, "t3": 0.39641943734015345}}
+TABLE row | final R@1 R@5 R@10 R@50 MRR@10 | per-turn R@10 t1 t2 t3
+TABLE mt0 | 0.1240 0.2724 0.3427 0.5844 0.1874 | 0.4425 0.3747 0.3427
+TABLE mt1 | 0.5601 0.8095 0.8977 0.9757 0.6690 | 0.4425 0.7263 0.8977
+TABLE mt2 | 0.3517 0.6368 0.7391 0.9233 0.4679 | 0.4425 0.5652 0.7391
+TABLE mt3 | 0.5652 0.8146 0.8964 0.9783 0.6712 | 0.4488 0.7263 0.8964
+TABLE mt4 | 0.5064 0.7673 0.8517 0.9629 0.6133 | 0.4284 0.6701 0.8517
+TABLE mt5 | 0.5179 0.7711 0.8619 0.9693 0.6223 | 0.4271 0.6816 0.8619
+TABLE mt6 | 0.5307 0.8120 0.8734 0.9783 0.6463 | 0.4591 0.6765 0.8734
+TABLE mt7 | 0.5230 0.8056 0.8670 0.9744 0.6388 | 0.4412 0.6675 0.8670
+TABLE ref | 0.5857 0.8402 0.9054 0.9783 0.6907 | 0.9054
+CACHE bmt_m1 hits=7932 misses=0 | bmt_memory_haiku hits=2173 misses=0 | bmt_memory_qwen3_8b hits=6852 misses=0 | m1_struct4(원 질의) val hits=268 misses=0 test hits=876 misses=0 | bmt_cqr hits=2865 misses=0
+HAIKU_CALLS_THIS_RUN 0
+end_time: 2026-11-24 01:28:30 KST
+--- 진단: FashionRec 학습 사진 ↔ FashionGen 평가 사진 거의-중복 (FashionCLIP cos) ---
+{
+ "encoder": "patrickjohncyh/fashion-clip@7e3ba62ce16b379a1ab479346b66f192e76f51b7 (fp32, text max 77 tokens, batch=256, load 1.0s)",
+ "n_eval": 536,
+ "n_train_images": 48459,
+ "n_ft1_ids": 26998,
+ "n_ft2_ids": 22385,
+ "test": {
+  "n": 219,
+  "cos_mean": 0.7536006488212167,
+  "cos_p50": 0.755619466304779,
+  "cos_max": 0.9300671815872192,
+  "n_cos>=0.9": 1,
+  "n_cos>=0.95": 0,
+  "n_cos>=0.97": 0,
+  "n_cos>=0.9_used_in_training": 1,
+  "n_cos>=0.95_used_in_training": 0,
+  "n_cos>=0.97_used_in_training": 0
+ },
+ "val": {
+  "n": 317,
+  "cos_mean": 0.8067823037364129,
+  "cos_p50": 0.8042271733283997,
+  "cos_max": 0.9498401284217834,
+  "n_cos>=0.9": 16,
+  "n_cos>=0.95": 0,
+  "n_cos>=0.97": 0,
+  "n_cos>=0.9_used_in_training": 11,
+  "n_cos>=0.95_used_in_training": 0,
+  "n_cos>=0.97_used_in_training": 0
+ }
+}
+=== RESULT 줄 모음 ===
+RESULT bmt_mt0: final T2I R@10=0.3427 | per-turn R@10 t1=0.4425 t2=0.3747 t3=0.3427 | corr=0.38181818181818183 nocorr=0.3274021352313167
+RESULT bmt_mt1: final T2I R@10=0.8977 | per-turn R@10 t1=0.4425 t2=0.7263 t3=0.8977 | corr=0.9090909090909091 nocorr=0.8932384341637011
+RESULT bmt_mt2: final T2I R@10=0.7391 | per-turn R@10 t1=0.4425 t2=0.5652 t3=0.7391 | corr=0.7681818181818182 nocorr=0.7277580071174378
+RESULT bmt_mt3: final T2I R@10=0.8964 | per-turn R@10 t1=0.4488 t2=0.7263 t3=0.8964 | corr=0.9045454545454545 nocorr=0.8932384341637011
+RESULT bmt_mt4: final T2I R@10=0.8517 | per-turn R@10 t1=0.4284 t2=0.6701 t3=0.8517 | corr=0.8636363636363636 nocorr=0.8469750889679716
+RESULT bmt_mt5: final T2I R@10=0.8619 | per-turn R@10 t1=0.4271 t2=0.6816 t3=0.8619 | corr=0.8636363636363636 nocorr=0.8612099644128114 activation=0.3525 beta=800
+RESULT bmt_mt6: final T2I R@10=0.8734 | per-turn R@10 t1=0.4591 t2=0.6765 t3=0.8734 | corr=0.8909090909090909 nocorr=0.8665480427046264
+RESULT bmt_mt7: final T2I R@10=0.8670 | per-turn R@10 t1=0.4412 t2=0.6675 t3=0.8670 | corr=0.8863636363636364 nocorr=0.8594306049822064
+RESULT bmt_ref: final T2I R@10=0.9054 | per-turn R@10 t3=0.9054 | corr=0.9227272727272727 nocorr=0.8985765124555161
+RESULT bp_bb_8B_img: T2I=0.4817 I2T=0.5887 mean=0.5352 pers=0.2458 (N_pers=845/845)
+RESULT bp_e0_raw_unstruct: T2I=0.8916 I2T=0.8995 mean=0.8955 pers=0.2723 (N_pers=845/845)
+RESULT bp_p0_e3: T2I=0.9075 I2T=0.8917 mean=0.8996 pers=0.2730 (N_pers=845/845)
+RESULT bp_p1_e3_pref: T2I=0.9212 I2T=0.8885 mean=0.9049 pers=0.2781 (N_pers=845/845)
+RESULT exp_a_2B_s1_raw_unstruct: T2I=0.9498 I2T=0.9543 mean=0.9521
+RESULT exp_a_2B_s2_struct_uniform: T2I=0.8082 I2T=0.7078 mean=0.7580
+RESULT exp_a_2B_s3_struct_weighted: T2I=0.8311 I2T=0.7991 mean=0.8151
+RESULT exp_a_2B_s4_hybrid: T2I=0.9498 I2T=0.9406 mean=0.9452
+RESULT exp_a_bb_2B_img: T2I=0.8584 I2T=0.8904 mean=0.8744 (N_T2I=219, N_I2T=219, pool=219)
+RESULT exp_a_bb_8B_ft1_img: T2I=0.9954 I2T=0.9863 mean=0.9909 (N_T2I=219, N_I2T=219, pool=219)
+RESULT exp_a_bb_8B_ft2_img: T2I=0.9817 I2T=0.9954 mean=0.9886 (N_T2I=219, N_I2T=219, pool=219)
+RESULT exp_a_bb_8B_img: T2I=0.9680 I2T=0.9087 mean=0.9384 (N_T2I=219, N_I2T=219, pool=219)
+RESULT exp_a_bb_fashionclip_img: T2I=0.1096 I2T=0.1279 mean=0.1187 (N_T2I=219, N_I2T=219, pool=219)
+RESULT exp_a_ft2_s1_raw_unstruct: T2I=0.9817 I2T=0.9909 mean=0.9863
+RESULT exp_a_ft2_s2_struct_uniform: T2I=0.9087 I2T=0.7534 mean=0.8311
+RESULT exp_a_ft2_s3_struct_weighted: T2I=0.9635 I2T=0.7854 mean=0.8744
+RESULT exp_a_ft2_s4_hybrid: T2I=0.9817 I2T=0.9863 mean=0.9840
+RESULT exp_a_kalm_s1_raw_unstruct: T2I=0.8219 I2T=0.7671 mean=0.7945
+RESULT exp_a_kalm_s2_struct_uniform: T2I=0.5525 I2T=0.5890 mean=0.5708
+RESULT exp_a_kalm_s3_struct_weighted: T2I=0.6849 I2T=0.6393 mean=0.6621
+RESULT exp_a_kalm_s4_hybrid: T2I=0.7854 I2T=0.7260 mean=0.7557
+RESULT exp_b_2B_e0_raw_unstruct: T2I=0.8265 I2T=0.7017 mean=0.7641 shoes=0.9393939393939394 time=0.020s online==batch False
+RESULT exp_b_2B_e1_struct_uniform: T2I=0.7466 I2T=0.4772 mean=0.6119 shoes=0.8484848484848485 time=1.005s online==batch False
+RESULT exp_b_2B_e2_struct_weighted: T2I=0.7751 I2T=0.7834 mean=0.7792 shoes=0.9090909090909091 time=1.001s online==batch False
+RESULT exp_b_2B_e3_hybrid: T2I=0.8482 I2T=0.7724 mean=0.8103 shoes=0.9393939393939394 time=1.003s online==batch False
+RESULT exp_b_bb_2B_img: T2I=0.3801 I2T=0.5196 mean=0.4499 (N_T2I=876, N_I2T=637, pool=1000)
+RESULT exp_b_bb_8B_ft1_img: T2I=0.5297 I2T=0.6515 mean=0.5906 (N_T2I=876, N_I2T=637, pool=1000)
+RESULT exp_b_bb_8B_ft2_img: T2I=0.4589 I2T=0.5636 mean=0.5112 (N_T2I=876, N_I2T=637, pool=1000)
+RESULT exp_b_bb_8B_img: T2I=0.4817 I2T=0.5887 mean=0.5352 (N_T2I=876, N_I2T=637, pool=1000)
+RESULT exp_b_bb_fashionclip_img: T2I=0.0251 I2T=0.0204 mean=0.0228 (N_T2I=876, N_I2T=637, pool=1000)
+RESULT exp_b_ft2_e0_raw_unstruct: T2I=0.8950 I2T=0.9121 mean=0.9035 shoes=1.0 time=0.024s online==batch False
+RESULT exp_b_ft2_e1_struct_uniform: T2I=0.8402 I2T=0.7630 mean=0.8016 shoes=0.9393939393939394 time=1.007s online==batch False
+RESULT exp_b_ft2_e2_struct_weighted: T2I=0.8550 I2T=0.8713 mean=0.8631 shoes=0.9696969696969697 time=1.005s online==batch False
+RESULT exp_b_ft2_e3_hybrid: T2I=0.8984 I2T=0.9089 mean=0.9037 shoes=0.9696969696969697 time=1.007s online==batch False
+RESULT exp_b_kalm_e0_raw_unstruct: T2I=0.5537 I2T=0.3030 mean=0.4283 shoes=0.7272727272727273 time=0.012s online==batch False
+RESULT exp_b_kalm_e1_struct_uniform: T2I=0.3984 I2T=0.2025 mean=0.3005 shoes=0.3939393939393939 time=0.995s online==batch False
+RESULT exp_b_kalm_e2_struct_weighted: T2I=0.4532 I2T=0.3909 mean=0.4220 shoes=0.5454545454545454 time=0.996s online==batch True
+RESULT exp_b_kalm_e3_hybrid: T2I=0.5879 I2T=0.4192 mean=0.5035 shoes=0.7575757575757576 time=0.995s online==batch True
+=== 끝: Tue Nov 24 01:51:15 KST 2026 ===

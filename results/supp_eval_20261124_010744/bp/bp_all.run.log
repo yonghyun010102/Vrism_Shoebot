@@ -1,0 +1,41 @@
+start_time: 2026-11-24 01:22:02 KST
+code_hash: 09f004c5304777e2
+host: cloud-hfRIOw  gpu: NVIDIA B300 SXM6 PC  slurm_job: -
+encoder: Qwen/Qwen3-VL-Embedding-8B@2c4565515e0f265c6511776e7193b22c0968ddc7 (bf16, batch=16, load 26.5s) | M1=anthropic/claude-haiku-5.5 | pref_parse=anthropic/claude-haiku-5.5 | fields=['가격', '핏·착용감', '기능·용도', '스타일·외형']
+scoring: batch (질의 일괄 인코딩). T2I/I2T 모두 일괄 계산. offline=True
+VAL alpha=0.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=0.0 gamma=0.5: T2I=0.9291 I2T=0.9392
+VAL alpha=0.0 gamma=1.0: T2I=0.9254 I2T=0.8398
+VAL alpha=0.5 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=0.5 gamma=0.5: T2I=0.9216 I2T=0.7901
+VAL alpha=0.5 gamma=1.0: T2I=0.8433 I2T=0.4972
+VAL alpha=1.0 gamma=0.0: T2I=0.9254 I2T=0.9724
+VAL alpha=1.0 gamma=0.5: T2I=0.7351 I2T=0.4365
+VAL alpha=1.0 gamma=1.0: T2I=0.6642 I2T=0.3315
+VAL selected alpha=0.0 gamma=0.5
+VAL hybrid lambda=0.25: T2I=0.9478 I2T=0.9724
+VAL hybrid lambda=0.5: T2I=0.9627 I2T=0.9779
+VAL hybrid lambda=0.75: T2I=0.9590 I2T=0.9724
+VAL selected lambda=0.5
+item crop embeddings: val (412, 4096), test (1334, 4096)
+HISTORY val: queries=268 with_history=263 missing=5 nonempty_pref=263
+HISTORY test: queries=876 with_history=845 missing=31 nonempty_pref=845
+VAL p0 (e3): T2I=0.9627 I2T=0.9779 pers=0.2740
+VAL p1 mu=0.1: T2I=0.9701 I2T=0.9834 pers=0.2761 | T2I R@1=0.7164 R@5=0.9067 R@10=0.9701 R@50=0.9963 MRR@1=0.7164 MRR@5=0.7905 MRR@10=0.7998
+VAL p1 mu=0.25: T2I=0.9739 I2T=0.9834 pers=0.2784 | T2I R@1=0.7276 R@5=0.9291 R@10=0.9739 R@50=0.9963 MRR@1=0.7276 MRR@5=0.8045 MRR@10=0.8110
+VAL p1 mu=0.5: T2I=0.9701 I2T=0.9724 pers=0.2831 | T2I R@1=0.7388 R@5=0.9216 R@10=0.9701 R@50=1.0000 MRR@1=0.7388 MRR@5=0.8081 MRR@10=0.8151
+VAL selected mu=0.25 (T2I R@10 기준, 동점이면 작은 μ)
+RESULT bp_e0_raw_unstruct: T2I=0.8916 I2T=0.8995 mean=0.8955 pers=0.2723 (N_pers=845/845)
+  RANK bp_e0_raw_unstruct T2I: R@1=0.5776 R@5=0.8333 R@10=0.8916 R@50=0.9772 MRR@1=0.5776 MRR@5=0.6773 MRR@10=0.6852
+  RANK bp_e0_raw_unstruct I2T: R@1=0.5212 R@5=0.8430 R@10=0.8995 R@50=0.9765 MRR@1=0.5212 MRR@5=0.6471 MRR@10=0.6547
+RESULT bp_p0_e3: T2I=0.9075 I2T=0.8917 mean=0.8996 pers=0.2730 (N_pers=845/845)
+  RANK bp_p0_e3 T2I: R@1=0.5913 R@5=0.8425 R@10=0.9075 R@50=0.9806 MRR@1=0.5913 MRR@5=0.6859 MRR@10=0.6948
+  RANK bp_p0_e3 I2T: R@1=0.5447 R@5=0.8132 R@10=0.8917 R@50=0.9765 MRR@1=0.5447 MRR@5=0.6516 MRR@10=0.6624
+RESULT bp_p1_e3_pref: T2I=0.9212 I2T=0.8885 mean=0.9049 pers=0.2781 (N_pers=845/845)
+  RANK bp_p1_e3_pref T2I: R@1=0.6039 R@5=0.8550 R@10=0.9212 R@50=0.9817 MRR@1=0.6039 MRR@5=0.7049 MRR@10=0.7138
+  RANK bp_p1_e3_pref I2T: R@1=0.5385 R@5=0.8116 R@10=0.8885 R@50=0.9733 MRR@1=0.5385 MRR@5=0.6472 MRR@10=0.6580
+RESULT bp_bb_8B_img: T2I=0.4817 I2T=0.5887 mean=0.5352 pers=0.2458 (N_pers=845/845)
+  RANK bp_bb_8B_img T2I: R@1=0.2123 R@5=0.3973 R@10=0.4817 R@50=0.6667 MRR@1=0.2123 MRR@5=0.2811 MRR@10=0.2925
+  RANK bp_bb_8B_img I2T: R@1=0.3030 R@5=0.5008 R@10=0.5887 R@50=0.7865 MRR@1=0.3030 MRR@5=0.3746 MRR@10=0.3868
+CACHE m1_struct4 hits/misses: val 268/0, test 876/0 | bp_pref_parse hits/misses: val 263/0, test 845/0
+end_time: 2026-11-24 01:24:45 KST
